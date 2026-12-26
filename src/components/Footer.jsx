@@ -11,7 +11,7 @@ const Footer = () => {
         <div className="column xl-4 lg-6 md-12 footer-block s-footer__main-start">
           <div className="s-footer__logo">
             <a className="logo" href="#intro">
-              <img src="/assets/images/logo.png" alt={siteConfig.name} />
+              <img src="/assets/images/logo.webp" alt={siteConfig.name} />
             </a>
           </div>
 

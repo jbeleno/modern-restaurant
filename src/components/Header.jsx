@@ -17,7 +17,7 @@ const Header = () => {
         <div className="s-header__block">
           <div className="header-logo">
             <a className="logo" href="#intro">
-              <img src="/assets/images/logo.png" alt={siteConfig.name} />
+              <img src="/assets/images/logo.webp" alt={siteConfig.name} />
             </a>
           </div>
           <a className="header-menu-toggle" href="#0">

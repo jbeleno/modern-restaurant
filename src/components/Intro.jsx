@@ -11,13 +11,17 @@ const Intro = () => {
         </div>
 
         <figure className="intro-pic-primary">
-          <img src="/assets/images/hero_fondo.jpg" alt="Hero de Burdo Neiva" fetchPriority="high" />
+          <img
+            src="/assets/images/hero_fondo.avif"
+            alt="Hero de Burdo Neiva"
+            fetchPriority="high"
+          />
         </figure>
 
         <div className="intro-block-content">
           <figure className="intro-block-content__pic">
             <img
-              src="/assets/images/hero_segunda.jpg"
+              src="/assets/images/hero_segunda.avif"
               alt="Segunda imagen hero de Burdo Neiva"
               loading="lazy"
             />

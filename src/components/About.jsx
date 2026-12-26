@@ -13,7 +13,7 @@ const About = () => {
 
           <figure className="about-pic-primary scroll-animate">
             <img
-              src="/assets/images/nuestra_historia.jpg"
+              src="/assets/images/nuestra_historia.avif"
               alt="Historia de Burdo Neiva"
               loading="lazy"
             />
