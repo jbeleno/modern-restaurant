@@ -8,7 +8,6 @@ describe('Modal Component', () => {
     description: 'Test description',
     price: 10000,
     image: '/test.jpg',
-    ingredients: ['Ingredient 1', 'Ingredient 2'],
   };
 
   const mockOnClose = jest.fn();
@@ -29,10 +28,9 @@ describe('Modal Component', () => {
     expect(screen.getByText('Test description')).toBeInTheDocument();
   });
 
-  test('renders item ingredients', () => {
+  test('renders the formatted price', () => {
     render(<Modal isOpen={true} onClose={mockOnClose} item={mockItem} />);
-    expect(screen.getByText('Ingredient 1')).toBeInTheDocument();
-    expect(screen.getByText('Ingredient 2')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/\$\s*10\.000/);
   });
 
   test('calls onClose when clicking close button', () => {

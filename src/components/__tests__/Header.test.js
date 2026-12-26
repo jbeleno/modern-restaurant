@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import Header from '../Header';
 import { navigationLinks } from '../../data/navigationData';
 import { siteConfig } from '../../data/siteConfig';
@@ -13,9 +13,9 @@ describe('Header Component', () => {
   test('renders all navigation links', () => {
     render(<Header />);
 
+    const nav = within(screen.getByRole('navigation'));
     navigationLinks.forEach(link => {
-      const navLink = screen.getByText(link.label);
-      expect(navLink).toBeInTheDocument();
+      expect(nav.getByRole('link', { name: link.label })).toBeInTheDocument();
     });
   });
 
@@ -37,7 +37,7 @@ describe('Header Component', () => {
     const { container } = render(<Header />);
 
     navigationLinks.forEach(link => {
-      const anchor = container.querySelector(`a[href="${link.href}"]`);
+      const anchor = container.querySelector(`.header-nav a[href="${link.href}"]`);
       expect(anchor).toBeInTheDocument();
       expect(anchor).toHaveTextContent(link.label);
     });

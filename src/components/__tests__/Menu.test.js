@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import Menu from '../Menu';
 import { menuCategories } from '../../data/menuData';
 
@@ -17,8 +17,9 @@ describe('Menu Component', () => {
   test('renders all menu categories', () => {
     render(<Menu />);
 
+    const tabs = within(screen.getByRole('navigation'));
     Object.values(menuCategories).forEach(categoryName => {
-      expect(screen.getByText(categoryName)).toBeInTheDocument();
+      expect(tabs.getByRole('link', { name: categoryName })).toBeInTheDocument();
     });
   });
 
