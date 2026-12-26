@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import { Suspense, lazy } from 'react';
 import './App.css';
 import './vendor.css';
 import './styles/variables.css';

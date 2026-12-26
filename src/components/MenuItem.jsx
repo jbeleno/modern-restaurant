@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import { memo } from 'react';
 import { formatPrice } from '../utils/formatters';
 
 const MenuItem = memo(

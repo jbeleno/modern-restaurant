@@ -131,7 +131,7 @@ export const copyToClipboard = async text => {
   try {
     await navigator.clipboard.writeText(text);
     return true;
-  } catch (err) {
+  } catch {
     // Fallback para navegadores antiguos
     const textArea = document.createElement('textarea');
     textArea.value = text;
@@ -144,7 +144,7 @@ export const copyToClipboard = async text => {
       document.execCommand('copy');
       document.body.removeChild(textArea);
       return true;
-    } catch (error) {
+    } catch {
       document.body.removeChild(textArea);
       return false;
     }

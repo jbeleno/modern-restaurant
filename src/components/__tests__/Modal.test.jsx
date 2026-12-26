@@ -10,7 +10,7 @@ describe('Modal Component', () => {
     image: '/test.jpg',
   };
 
-  const mockOnClose = jest.fn();
+  const mockOnClose = vi.fn();
 
   beforeEach(() => {
     mockOnClose.mockClear();

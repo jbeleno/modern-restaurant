@@ -1,5 +1,3 @@
-import React from 'react';
-
 const Intro = () => {
   return (
     <section id="intro" className="container s-intro target-section">
@@ -13,7 +11,7 @@ const Intro = () => {
         </div>
 
         <figure className="intro-pic-primary">
-          <img src="/assets/images/hero_fondo.jpg" alt="Hero de Burdo Neiva" fetchpriority="high" />
+          <img src="/assets/images/hero_fondo.jpg" alt="Hero de Burdo Neiva" fetchPriority="high" />
         </figure>
 
         <div className="intro-block-content">

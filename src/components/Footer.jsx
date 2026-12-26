@@ -1,4 +1,3 @@
-import React from 'react';
 import { siteConfig, getFormattedHours } from '../data/siteConfig';
 
 const Footer = () => {

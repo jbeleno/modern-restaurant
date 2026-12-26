@@ -10,7 +10,7 @@ describe('MenuItem Component', () => {
     image: '/test-image.jpg',
   };
 
-  const mockOnViewDetails = jest.fn();
+  const mockOnViewDetails = vi.fn();
 
   beforeEach(() => {
     mockOnViewDetails.mockClear();

@@ -1835,7 +1835,7 @@ hr.fancy::before {
   background-repeat: no-repeat;
   background: center center;
   background-size: contain;
-  background-image: url(../public/assets/images/icons/icon-quote.svg);
+  background-image: url(/assets/images/icons/icon-quote.svg);
   transform: translate(-50%, 0, 0);
   position: absolute;
   top: var(--vspace-1);
@@ -3730,7 +3730,7 @@ td:last-child {
 .intro-scroll__circle-text {
   height: 100%;
   width: 100%;
-  background-image: url(../public/assets/images/scrolldown-circle-text.svg);
+  background-image: url(/assets/images/scrolldown-circle-text.svg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;

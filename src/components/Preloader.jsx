@@ -1,4 +1,3 @@
-import React from 'react';
 import { usePreloader } from '../hooks/usePreloader';
 
 const Preloader = () => {

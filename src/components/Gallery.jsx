@@ -1,4 +1,3 @@
-import React from 'react';
 import { useLightbox } from '../hooks/useLightbox';
 import { useGalleryChromaEffect } from '../hooks/useGalleryChromaEffect';
 import { galleryItems } from '../data/galleryData';

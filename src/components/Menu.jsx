@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import MenuItem from './MenuItem';
 import Modal from './Modal';
 import { menuCategories, getMenuItemsByCategory } from '../data/menuData';

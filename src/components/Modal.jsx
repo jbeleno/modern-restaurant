@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { formatPrice } from '../utils/formatters';
 import { preventBodyScroll } from '../utils/helpers';
 import './Modal.css';
