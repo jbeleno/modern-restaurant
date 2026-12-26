@@ -5168,7 +5168,6 @@ td:last-child {
   pointer-events: none;
   z-index: 3;
   backdrop-filter: grayscale(1) brightness(0.8);
-  -webkit-backdrop-filter: grayscale(1) brightness(0.8);
   background: rgba(0, 0, 0, 0.001);
 
   mask-image: radial-gradient(
@@ -5201,7 +5200,6 @@ td:last-child {
   pointer-events: none;
   z-index: 4;
   backdrop-filter: grayscale(1) brightness(0.8);
-  -webkit-backdrop-filter: grayscale(1) brightness(0.8);
   background: rgba(0, 0, 0, 0.001);
 
   mask-image: radial-gradient(
