@@ -1,0 +1,15 @@
+.page {
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+  justify-items: start;
+  min-height: 100svh;
+  padding: var(--gutter);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.title {
+  max-width: 8em;
+  font-size: var(--display-lg);
+}
