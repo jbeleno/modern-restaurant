@@ -1,0 +1,46 @@
+.form {
+  display: grid;
+  gap: 2rem;
+
+  --bleed: var(--gutter);
+}
+
+.field {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  max-width: 24rem;
+  min-height: 3.5rem;
+  padding: 0 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--ivory);
+}
+
+.error {
+  color: var(--error-on-gold);
+  font-weight: 700;
+}
+
+.submit {
+  min-height: 3.5rem;
+  font-size: var(--text-lg);
+}
+
+@media (min-width: 52rem) {
+  .form {
+    --bleed: 4px;
+  }
+
+  .submit {
+    justify-self: start;
+    padding-inline: 2.5rem;
+  }
+}

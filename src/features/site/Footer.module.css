@@ -1,0 +1,57 @@
+.footer {
+  display: grid;
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  padding: 5rem var(--gutter) calc(var(--bar) + 2rem);
+  background: var(--ink);
+}
+
+.logo {
+  width: 11rem;
+  margin-bottom: 1rem;
+  color: var(--gold);
+}
+
+.title {
+  margin-bottom: 0.75rem;
+  color: var(--gold);
+  font-size: var(--display-sm);
+}
+
+.hours {
+  scroll-margin-top: 2rem;
+}
+
+.hours dl {
+  margin-top: 0.75rem;
+}
+
+.hours dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.25rem;
+}
+
+.hours dd {
+  margin: 0;
+}
+
+.hours dt::first-letter {
+  text-transform: uppercase;
+}
+
+.today {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.contact li {
+  padding-block: 0.375rem;
+}
+
+@media (min-width: 52rem) {
+  .footer {
+    grid-template-columns: 1fr 1.2fr 1.2fr;
+    padding-bottom: 5rem;
+  }
+}

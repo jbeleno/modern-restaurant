@@ -1,0 +1,69 @@
+.dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid rgb(247 234 214 / 0.35);
+}
+
+.name,
+.price {
+  font: 900 var(--display-sm) / 1 var(--font-display);
+}
+
+.price {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.about {
+  grid-column: 1 / -1;
+  max-width: 32rem;
+}
+
+.featured {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.details {
+  max-width: 28rem;
+}
+
+.details summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.details summary::marker {
+  content: '';
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.action {
+  align-self: start;
+  justify-self: end;
+}
+
+.add {
+  min-height: var(--tap);
+  padding: 0 1.25rem;
+  border: 2px solid currentcolor;
+  background: none;
+  font-weight: 700;
+  transition: transform var(--press);
+}
+
+.add:active {
+  background: var(--ivory);
+  color: var(--leather);
+  transform: scale(0.95);
+}

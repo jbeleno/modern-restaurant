@@ -1,0 +1,133 @@
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: var(--ivory);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.sheet::backdrop {
+  background: rgb(35 31 34 / 0.7);
+}
+
+/* Prolonga el papel por debajo: al tirar hacia arriba no asoma el fondo. */
+.sheet::after {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 50vh;
+  background: inherit;
+  content: '';
+}
+
+.panel {
+  max-height: inherit;
+  padding: 0 var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 1.25rem var(--gutter) 0.75rem;
+  background: var(--ivory);
+  touch-action: none;
+  user-select: none;
+}
+
+.header::before {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  width: 2.75rem;
+  height: 4px;
+  background: currentcolor;
+  opacity: 0.35;
+  transform: translateX(-50%);
+  content: '';
+}
+
+.title {
+  font-size: var(--display-md);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-right: -0.75rem;
+  border: 0;
+  background: none;
+}
+
+@media (min-width: 52rem) {
+  .sheet {
+    --gutter: 2rem;
+
+    inset: 0 0 0 auto;
+    width: 28rem;
+    height: 100dvh;
+    max-height: none;
+  }
+
+  .sheet::after,
+  .header::before {
+    display: none;
+  }
+
+  .panel {
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet,
+  .sheet::backdrop {
+    transition:
+      translate var(--settle),
+      opacity var(--settle),
+      overlay var(--settle) allow-discrete,
+      display var(--settle) allow-discrete;
+  }
+
+  .sheet:not([open]) {
+    translate: 0 100%;
+  }
+
+  .sheet:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .sheet[open] {
+      translate: 0 100%;
+    }
+
+    .sheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 52rem) {
+    .sheet:not([open]) {
+      translate: 100% 0;
+    }
+
+    @starting-style {
+      .sheet[open] {
+        translate: 100% 0;
+      }
+    }
+  }
+}

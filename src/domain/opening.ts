@@ -32,3 +32,23 @@ export function openingStatus(hours: WeeklyHours, clock: Clock): OpeningStatus |
   }
   return null;
 }
+
+export interface HoursGroup {
+  days: readonly Weekday[];
+  shift: Shift | null;
+}
+
+const WEEK: readonly Weekday[] = [1, 2, 3, 4, 5, 6, 0];
+
+/** Junta los días seguidos con el mismo turno, de lunes a domingo. */
+export function groupHours(hours: WeeklyHours): HoursGroup[] {
+  const groups: { days: Weekday[]; shift: Shift | null }[] = [];
+  for (const day of WEEK) {
+    const shift = hours[day];
+    const last = groups.at(-1);
+    if (last && last.shift?.opens === shift?.opens && last.shift?.closes === shift?.closes) {
+      last.days.push(day);
+    } else groups.push({ days: [day], shift });
+  }
+  return groups;
+}

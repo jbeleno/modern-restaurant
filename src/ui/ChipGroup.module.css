@@ -1,0 +1,89 @@
+.legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.row + .row {
+  margin-top: 1rem;
+}
+
+.title {
+  margin-bottom: 0.375rem;
+  font-size: var(--text-sm);
+}
+
+.options {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 32rem;
+}
+
+.grid .chip {
+  padding-inline: 0.25rem;
+}
+
+.strip {
+  margin-inline: calc(var(--bleed, 0px) * -1);
+  padding: 4px var(--bleed, 4px);
+  overflow-x: auto;
+  scroll-padding-inline: var(--bleed, 4px);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.chip {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-content: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0.375rem 0.875rem;
+  border: 2px solid var(--ink);
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: transform var(--press);
+}
+
+.chip:active {
+  transform: scale(0.95);
+}
+
+.chip:has(:checked) {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.chip:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.detail {
+  font-size: var(--text-sm);
+}
+
+.error {
+  margin-bottom: 0.75rem;
+  color: var(--error-on-gold);
+  font-weight: 700;
+}

@@ -57,6 +57,15 @@ export const bookableDates = (
     date => slotsOn(date, hours, policy, clock).length > 0
   );
 
+/** Una reserva deja de contar cuando la mesa ya se habría levantado. */
+export const isOver = (
+  { date, time }: Pick<Reservation, 'date' | 'time'>,
+  policy: BookingPolicy,
+  clock: Clock
+): boolean =>
+  date < clock.date ||
+  (date === clock.date && toMinutes(time) + policy.stayMinutes <= clock.minutes);
+
 export const endOf = (
   { date, time }: Pick<Reservation, 'date' | 'time'>,
   policy: BookingPolicy,

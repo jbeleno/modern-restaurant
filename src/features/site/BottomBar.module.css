@@ -1,0 +1,51 @@
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: flex;
+  gap: 0.75rem;
+  min-height: var(--bar);
+  padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+  background: var(--gold);
+  color: var(--ink);
+  transition:
+    transform var(--settle),
+    visibility var(--settle);
+}
+
+.bar[inert] {
+  visibility: hidden;
+  transform: translateY(100%);
+}
+
+.order {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  min-height: var(--tap);
+  padding: 0 1rem;
+  border: 2px solid currentcolor;
+  background: none;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.book {
+  flex: 1;
+}
+
+@media (min-width: 52rem) {
+  .bar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

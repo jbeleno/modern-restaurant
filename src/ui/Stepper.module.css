@@ -1,0 +1,30 @@
+.stepper {
+  display: inline-grid;
+  grid-template-columns: var(--tap) 2rem var(--tap);
+  align-items: center;
+  border: 2px solid currentcolor;
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  height: calc(var(--tap) - 4px);
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: transform var(--press);
+}
+
+.step:active {
+  transform: scale(0.85);
+}
+
+.step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.value {
+  font-weight: 700;
+  text-align: center;
+}
