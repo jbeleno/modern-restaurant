@@ -1,5 +1,5 @@
 import { toMinutes } from '../../src/domain/clock';
-import { openingStatus } from '../../src/domain/opening';
+import { groupHours, openingStatus } from '../../src/domain/opening';
 import type { WeeklyHours } from '../../src/domain/opening';
 import { restaurant } from '../../src/content/restaurant';
 
@@ -40,5 +40,17 @@ describe('openingStatus', () => {
     const onlyFridays: WeeklyHours = { ...closed, 5: { opens: '18:00', closes: '23:00' } };
     expect(openingStatus(onlyFridays, at(FRIDAY, '23:30'))).toMatchObject({ daysAhead: 7 });
     expect(openingStatus(closed, at(FRIDAY, '12:00'))).toBeNull();
+  });
+});
+
+describe('groupHours', () => {
+  it('junta días seguidos con el mismo turno y no mezcla los cerrados', () => {
+    const long = { opens: '11:00', closes: '22:00' };
+    const hours: WeeklyHours = { 1: null, 2: null, 3: long, 4: long, 5: long, 6: long, 0: null };
+    expect(groupHours(hours)).toEqual([
+      { days: [1, 2], shift: null },
+      { days: [3, 4, 5, 6], shift: long },
+      { days: [0], shift: null },
+    ]);
   });
 });

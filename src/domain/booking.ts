@@ -27,7 +27,6 @@ export const reservationSchema = z.object({
 });
 
 export type Reservation = z.infer<typeof reservationSchema>;
-export type ReservationDraft = Omit<Reservation, 'id' | 'createdAt'>;
 
 export function slotsOn(
   date: LocalDate,
