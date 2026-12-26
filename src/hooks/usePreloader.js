@@ -31,9 +31,18 @@ export const usePreloader = () => {
       preloader.addEventListener('transitionend', afterTransition);
     };
 
-    window.addEventListener('load', handleLoad);
+    // React puede montar después de `load`; dos frames dejan pintar el estado inicial antes de la transición.
+    let frame;
+    if (document.readyState === 'complete') {
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(handleLoad);
+      });
+    } else {
+      window.addEventListener('load', handleLoad);
+    }
 
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('load', handleLoad);
     };
   }, []);
