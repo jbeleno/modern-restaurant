@@ -1,196 +1,115 @@
 # Burdo Neiva — Restaurant SPA
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![GSAP](https://img.shields.io/badge/GSAP-3.13-88CE02?style=flat-square&logo=greensock&logoColor=white)](https://gsap.com/)
-[![Jest](https://img.shields.io/badge/Jest-C21325?style=flat-square&logo=jest&logoColor=white)](https://jestjs.io/)
-[![ESLint](https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white)](https://eslint.org/)
-[![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=flat-square&logo=prettier&logoColor=black)](https://prettier.io/)
-[![Husky](https://img.shields.io/badge/Husky-1B6F75?style=flat-square)](https://typicode.github.io/husky/)
-[![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
+[![CI](https://github.com/jbeleno/modern-restaurant/actions/workflows/ci.yml/badge.svg)](https://github.com/jbeleno/modern-restaurant/actions/workflows/ci.yml)
 
-Sitio web para el restaurante **Burdo Neiva**: SPA en React con animaciones GSAP, optimizada para rendimiento, accesibilidad y SEO.
+Sitio web de una sola página para el restaurante **Burdo Neiva**: portada, historia, menú con detalle de cada plato, galería de fotos y datos de contacto. Hecho con React y Vite, sin backend.
 
-🌐 **Live:** [modern-restaurant-xi.vercel.app](https://modern-restaurant-xi.vercel.app/)
-
----
-
-## Highlights
-
-- ⚡ **Performance**: lazy loading de componentes, `React.memo`, debounce en scroll, `loading="lazy"` en imágenes, fetch priority hints en hero.
-- ♿ **Accesibilidad**: ARIA completo en modal, focus trap, navegación por teclado (Escape, Tab, Enter), alt text en imágenes, roles semánticos.
-- 🔍 **SEO**: meta tags Open Graph + Twitter Cards, JSON-LD schema para restaurantes, canonical URLs.
-- 🧪 **Testing**: 37 tests automatizados (Jest + React Testing Library) sobre componentes y utilidades.
-- 🛡️ **Code quality**: ESLint + Prettier + git hooks con Husky/lint-staged que validan cada commit.
-- 🎨 **Animaciones**: GSAP 3.13 + Motion (Framer Motion) para transiciones suaves.
+**Demo:** [modern-restaurant-xi.vercel.app](https://modern-restaurant-xi.vercel.app/)
 
 ## Stack
 
-| Categoría | Tecnología |
-|---|---|
-| UI | React 19.2 |
-| Animaciones | GSAP 3.13, Motion 12.23 |
-| Tests | Jest + React Testing Library |
-| Lint/Format | ESLint, Prettier |
-| Git hooks | Husky + lint-staged |
-| Build | Create React App 5 |
-| Hosting | Vercel |
+| Categoría      | Tecnología                                                   |
+| -------------- | ------------------------------------------------------------ |
+| UI             | React 19                                                     |
+| Animaciones    | Transiciones CSS; GSAP 3 en el efecto de color de la galería |
+| Build          | Vite 8                                                       |
+| Tests          | Vitest + React Testing Library                               |
+| Lint y formato | ESLint 10 (con `jsx-a11y`), Prettier, Husky + lint-staged    |
+| Hosting        | Vercel                                                       |
 
----
+## Instalación
 
-## Quick start
+Requisitos: Git y Node.js 24 (la versión de `.nvmrc`; como mínimo 24.15, o 22.22.2 en la línea 22) con su npm.
 
-```bash
-git clone https://github.com/jbeleno/modern-restaurant.git
-cd modern-restaurant
-npm install
-npm start
-# → http://localhost:3000
-```
+1. Clonar:
+
+   ```bash
+   git clone https://github.com/jbeleno/modern-restaurant.git
+   cd modern-restaurant
+   ```
+
+2. Usar la versión de Node del repo, si tienes `nvm`:
+
+   ```bash
+   nvm install
+   ```
+
+3. Instalar las dependencias:
+
+   ```bash
+   npm ci
+   ```
+
+4. Arrancar:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Comprobar: abre <http://localhost:3000>. Tras la animación de carga aparece la portada «Burdo Neiva».
+
+No hay variables de entorno: no hace falta ningún `.env`.
+
+### Problemas típicos
+
+- **`npm ci` avisa `EBADENGINE`:** tu Node es anterior al mínimo. Instala Node 24.
+- **El puerto 3000 está ocupado:** Vite usa el siguiente libre y lo imprime en la terminal. Para elegirlo, `npm run dev -- --port 4000`.
 
 ## Scripts
 
-### Desarrollo
-```bash
-npm start              # Dev server
-npm run build          # Build de producción
-```
+| Comando                 | Qué hace                                   |
+| ----------------------- | ------------------------------------------ |
+| `npm run dev`           | Servidor de desarrollo (`npm start` igual) |
+| `npm run build`         | Build de producción en `dist/`             |
+| `npm run preview`       | Sirve el build en local                    |
+| `npm test`              | Tests una vez                              |
+| `npm run test:watch`    | Tests en modo observación                  |
+| `npm run test:coverage` | Tests con cobertura (mínimo 50 %)          |
+| `npm run lint`          | ESLint (`lint:fix` corrige)                |
+| `npm run format:check`  | Prettier (`format` escribe)                |
 
-### Testing
-```bash
-npm test               # Watch mode
-npm run test:coverage  # Con coverage report
-```
+El hook `pre-commit` pasa ESLint y Prettier por los archivos de `src/` que vayan en el commit.
 
-### Calidad de código
-```bash
-npm run lint           # ESLint check
-npm run lint:fix       # Auto-fix
-npm run format         # Prettier write
-npm run format:check   # Prettier check
-```
-
----
-
-## Estructura del proyecto
+## Estructura
 
 ```
-modern-restaurant/
-├── public/
-│   └── assets/images/         # Imágenes del sitio
-├── src/
-│   ├── components/
-│   │   ├── __tests__/         # Component tests
-│   │   ├── About.js
-│   │   ├── Footer.js
-│   │   ├── Gallery.js
-│   │   ├── Header.js
-│   │   ├── Intro.js
-│   │   ├── Menu.js
-│   │   ├── MenuItem.js
-│   │   ├── Modal.js
-│   │   ├── Preloader.js
-│   │   └── SEO.js
-│   ├── data/                  # Source of truth de contenido
-│   │   ├── menuData.js
-│   │   ├── galleryData.js
-│   │   ├── navigationData.js
-│   │   └── siteConfig.js
-│   ├── hooks/                 # Custom hooks
-│   │   ├── useActiveSection.js
-│   │   ├── useGalleryChromaEffect.js
-│   │   ├── useLightbox.js
-│   │   ├── useMenuToggle.js
-│   │   ├── usePreloader.js
-│   │   ├── useScrollAnimation.js
-│   │   ├── useSmoothScroll.js
-│   │   └── useStickyHeader.js
-│   ├── styles/
-│   │   └── variables.css      # CSS variables (design system)
-│   ├── utils/
-│   │   ├── __tests__/
-│   │   ├── constants.js
-│   │   ├── formatters.js
-│   │   ├── helpers.js
-│   │   └── plugins.js
-│   ├── App.js
-│   ├── index.js
-│   └── styles.css
-├── .eslintrc.json
-├── .prettierrc
-├── .husky/pre-commit
-├── jest.config.js
-└── package.json
+index.html          Punto de entrada de Vite
+public/             Imágenes, favicon, manifest, robots.txt y sitemap.xml
+src/
+  components/       Secciones de la página y modal del menú
+  data/             Contenido del sitio
+  hooks/            Carga inicial, scroll, menú móvil, galería
+  styles/           Variables CSS
+  utils/            Formato de precios y helpers
+  App.jsx
+  main.jsx
+  styles.css        Estilos principales
+vite.config.js      Build y tests
+vercel.json         Despliegue
 ```
 
-## Configuración del contenido
+## Contenido
 
-El sitio se actualiza editando los archivos en `src/data/`:
+El sitio se actualiza editando `src/data/`:
 
-| Archivo | Qué controla |
-|---|---|
-| `siteConfig.js` | Nombre, dirección, teléfono, redes, horario |
-| `menuData.js` | Categorías, platos, precios, ingredientes |
-| `galleryData.js` | Fotos de la galería |
-| `navigationData.js` | Items del menú de navegación |
+| Archivo             | Qué controla                                |
+| ------------------- | ------------------------------------------- |
+| `siteConfig.js`     | Nombre, dirección, teléfono, redes, horario |
+| `menuData.js`       | Categorías, platos y precios                |
+| `galleryData.js`    | Fotos de la galería                         |
+| `navigationData.js` | Enlaces del menú de navegación              |
 
-## Variables de entorno (opcional)
+Las fotos van en `public/assets/images/`, en AVIF. El horario del JSON-LD está además escrito en `src/components/SEO.js`.
 
-```env
-REACT_APP_SITE_NAME="Burdo Neiva"
-REACT_APP_API_URL="https://api.example.com"
-```
+## Qué incluye
 
----
-
-## Git hooks
-
-`Husky` + `lint-staged` corren en cada commit:
-
-```
-git commit
-└─ pre-commit:
-   ├─ eslint --fix
-   ├─ prettier --write
-   └─ Si falla → commit bloqueado
-```
+- Componentes bajo la portada cargados con `React.lazy` e imágenes con `loading="lazy"`.
+- Modal de plato con `role="dialog"`, foco atrapado y cierre con Escape.
+- Título, metas Open Graph y Twitter, y JSON-LD de restaurante, escritos en el navegador por `SEO.js`.
 
 ## Despliegue
 
-### Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/jbeleno/modern-restaurant)
-
-```bash
-npm i -g vercel
-vercel
-```
-
-### Build manual
-
-```bash
-npm run build
-# /build con assets optimizados
-```
-
----
-
-## Mejoras pendientes (deuda técnica reconocida)
-
-- **Migrar de CRA a Vite**: Create React App está [oficialmente deprecado desde 2025](https://github.com/facebook/create-react-app). Vite ofrece HMR ~10x más rápido y bundle más pequeño.
-- **Reservas online**: backend + flujo de booking con confirmación por email.
-- **Sistema de pedidos online** integrado con pasarela de pago (Wompi, Mercado Pago, Stripe).
-- **Panel admin** para que el dueño pueda actualizar menú/galería sin tocar código.
-- **Internacionalización**: español + inglés para turismo.
-- **Lighthouse CI**: medir Performance / Accessibility / SEO automáticamente en cada PR.
-- **Image optimization**: pasar a WebP/AVIF y servir con `<picture>` con fallback.
-
----
-
-## Métricas actuales
-
-- 37/37 tests passing
-- 0 errores de ESLint
-- SPA con lazy loading y memoization
+Vercel despliega desde `main` con la configuración de `vercel.json`: preset Vite, salida en `dist/`, todas las rutas a `index.html` y caché de un año para los archivos con hash de `/static/`.
 
 ## Licencia
 
