@@ -59,6 +59,7 @@ interface BookingFormProps {
 
 export function BookingForm({ clock, reservation, onSave }: BookingFormProps) {
   const order = useStore(orderStore);
+  const party = Math.min(order.people, booking.maxParty);
   const dates = bookableDates(hours, booking, clock);
   const [chosenDate, setDate] = useState(reservation?.date);
   const [chosenTime, setTime] = useState(reservation?.time);
@@ -81,7 +82,7 @@ export function BookingForm({ clock, reservation, onSave }: BookingFormProps) {
     const result = reservationSchema.safeParse({
       id: reservation?.id ?? crypto.randomUUID(),
       createdAt: reservation?.createdAt ?? new Date().toISOString(),
-      party: order.people,
+      party,
       date,
       time,
       name,
@@ -109,7 +110,7 @@ export function BookingForm({ clock, reservation, onSave }: BookingFormProps) {
       <ChipGroup
         legend="¿Cuántos son?"
         rows={PARTY_ROWS}
-        value={order.people}
+        value={party}
         onChange={people => {
           orderStore.set(withPeople(order, people));
         }}

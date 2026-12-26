@@ -6,16 +6,30 @@ Sitio web de una sola página para el restaurante **Burdo Neiva**: portada, hist
 
 **Demo:** [modern-restaurant-xi.vercel.app](https://modern-restaurant-xi.vercel.app/)
 
+![Portada de Burdo Neiva: la palabra SHHH detrás de una cara de piedra que pide silencio](public/og.jpg)
+
+## Qué hace
+
+- **Carta** con precios, ingredientes y secciones. Es texto, no un PDF ni una foto.
+- **Mi mesa:** apunta platos y calcula el total, la propina voluntaria y lo que toca por persona.
+- **Reserva** en cuatro respuestas (cuántos, día, hora y nombre). Se puede cambiar, cancelar, deshacer y llevar al calendario.
+- **Abierto o cerrado** a la hora de Neiva, no a la del visitante.
+
+Es una demostración sin servidor: la reserva y la cuenta se guardan en el navegador, y el restaurante no las recibe. La página lo dice donde se reserva.
+
+La dirección, el teléfono y el correo son **datos de ejemplo**, y los platos y precios, de muestra. Van rotulados, sin enlace y fuera de los datos estructurados.
+
 ## Stack
 
-| Categoría      | Tecnología                                                   |
-| -------------- | ------------------------------------------------------------ |
-| UI             | React 19                                                     |
-| Animaciones    | Transiciones CSS; GSAP 3 en el efecto de color de la galería |
-| Build          | Vite 8                                                       |
-| Tests          | Vitest + React Testing Library                               |
-| Lint y formato | ESLint 10 (con `jsx-a11y`), Prettier, Husky + lint-staged    |
-| Hosting        | Vercel                                                       |
+| Categoría      | Tecnología                                                          |
+| -------------- | ------------------------------------------------------------------- |
+| UI             | React 19 y CSS Modules, sin librería de componentes ni de animación |
+| Lenguaje       | TypeScript estricto                                                 |
+| Datos          | Zod: contenido validado al compilar, lo guardado validado al leer   |
+| Build          | Vite 8 con prerenderizado estático                                  |
+| Tests          | Vitest y React Testing Library                                      |
+| Lint y formato | ESLint 10 con tipos y `jsx-a11y`, Prettier, Husky y lint-staged     |
+| Hosting        | Vercel                                                              |
 
 ## Instalación
 
@@ -46,7 +60,7 @@ Requisitos: Git y Node.js 24 (la versión de `.nvmrc`; como mínimo 24.15, o 22.
    npm run dev
    ```
 
-5. Comprobar: abre <http://localhost:3000>. Tras la animación de carga aparece la portada «Burdo Neiva».
+5. Comprobar: abre <http://localhost:3000>. Aparece la portada con la cara de piedra.
 
 No hay variables de entorno: no hace falta ningún `.env`.
 
@@ -57,59 +71,60 @@ No hay variables de entorno: no hace falta ningún `.env`.
 
 ## Scripts
 
-| Comando                 | Qué hace                                   |
-| ----------------------- | ------------------------------------------ |
-| `npm run dev`           | Servidor de desarrollo (`npm start` igual) |
-| `npm run build`         | Build de producción en `dist/`             |
-| `npm run preview`       | Sirve el build en local                    |
-| `npm test`              | Tests una vez                              |
-| `npm run test:watch`    | Tests en modo observación                  |
-| `npm run test:coverage` | Tests con cobertura (mínimo 50 %)          |
-| `npm run lint`          | ESLint (`lint:fix` corrige)                |
-| `npm run format:check`  | Prettier (`format` escribe)                |
+| Comando                 | Qué hace                                                     |
+| ----------------------- | ------------------------------------------------------------ |
+| `npm run dev`           | Servidor de desarrollo                                       |
+| `npm run build`         | Compila y prerenderiza en `dist/`                            |
+| `npm run preview`       | Sirve el build en local                                      |
+| `npm test`              | Tests una vez (`test:watch`, en observación)                 |
+| `npm run test:coverage` | Tests con cobertura mínima (90 % de líneas, 85 % de ramas)   |
+| `npm run typecheck`     | Comprueba los tipos                                          |
+| `npm run lint`          | ESLint (`lint:fix` corrige)                                  |
+| `npm run format:check`  | Prettier (`format` escribe)                                  |
+| `npm run images`        | Vuelve a generar las fotos por tamaños a partir de `photos/` |
 
-El hook `pre-commit` pasa ESLint y Prettier por los archivos de `src/` que vayan en el commit.
+El hook `pre-commit` pasa ESLint y Prettier por los archivos que vayan en el commit.
 
 ## Estructura
 
 ```
-index.html          Punto de entrada de Vite
-public/             Imágenes, favicon, manifest, robots.txt y sitemap.xml
+photos/             Fotos originales
+public/             Iconos, manifest e imagen para compartir
+scripts/            Generación de fotos y prerenderizado
 src/
-  components/       Secciones de la página y modal del menú
-  data/             Contenido del sitio
-  hooks/            Carga inicial, scroll, menú móvil, galería
-  styles/           Variables CSS
-  utils/            Formato de precios y helpers
-  App.jsx
-  main.jsx
-  styles.css        Estilos principales
-vite.config.js      Build y tests
-vercel.json         Despliegue
+  content/          Datos del restaurante, carta y su validación
+  domain/           Reglas sin interfaz: horario, reservas, cuenta, dinero, calendario
+  features/         Una carpeta por zona de la página
+  lib/              Almacén local, reloj y utilidades
+  photos/           Fotos generadas y su índice
+  seo/              Metadatos, datos estructurados, robots y sitemap
+  styles/           Variables, fuentes y estilos base
+  ui/               Piezas reutilizables: botones, fichas, contador, hoja, foto
+tests/              Mismas carpetas que src/
 ```
 
-## Contenido
+Las capas y el modelo de datos están en [docs/arquitectura.md](docs/arquitectura.md).
 
-El sitio se actualiza editando `src/data/`:
+## Cambiar el contenido
 
-| Archivo             | Qué controla                                |
-| ------------------- | ------------------------------------------- |
-| `siteConfig.js`     | Nombre, dirección, teléfono, redes, horario |
-| `menuData.js`       | Categorías, platos y precios                |
-| `galleryData.js`    | Fotos de la galería                         |
-| `navigationData.js` | Enlaces del menú de navegación              |
+| Qué                                                    | Dónde                        |
+| ------------------------------------------------------ | ---------------------------- |
+| Nombre, dominio, contacto, horario y reglas de reserva | `src/content/restaurant.ts`  |
+| Secciones, platos, precios e ingredientes              | `src/content/menu.ts`        |
+| Fotos                                                  | `photos/` y `npm run images` |
 
-Las fotos van en `public/assets/images/`, en AVIF. El horario del JSON-LD está además escrito en `src/components/SEO.js`.
-
-## Qué incluye
-
-- Componentes bajo la portada cargados con `React.lazy` e imágenes con `loading="lazy"`.
-- Modal de plato con `role="dialog"`, foco atrapado y cierre con Escape.
-- Título, metas Open Graph y Twitter, y JSON-LD de restaurante, escritos en el navegador por `SEO.js`.
+- Cuando un dato de contacto sea el real, cambia su `sample` a `false`: pierde el rótulo, gana el enlace y entra en los datos estructurados.
+- El dominio se escribe una vez, en `url`. De ahí salen la URL canónica, `robots.txt` y `sitemap.xml`.
+- Si un dato no cumple el modelo (un plato repetido, un precio con decimales), el build falla y dice cuál.
 
 ## Despliegue
 
-Vercel despliega desde `main` con la configuración de `vercel.json`: preset Vite, salida en `dist/`, todas las rutas a `index.html` y caché de un año para los archivos con hash de `/static/`.
+Vercel despliega desde `main` con `vercel.json`: salida en `dist/`, cabeceras de seguridad, caché de un año para `/static/` y `404.html` para las rutas que no existen.
+
+## Fotos y fuentes
+
+- Las fotos son las del restaurante que ya estaban en el repositorio. No son de uso libre.
+- [Londrina Solid](https://fontsource.org/fonts/londrina-solid) y [Zilla Slab](https://fontsource.org/fonts/zilla-slab), con licencia SIL Open Font License 1.1, servidas desde el propio sitio.
 
 ## Licencia
 

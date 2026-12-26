@@ -26,3 +26,14 @@ test.each(modules)('%s no tiene clases sin usar', file => {
     code.includes(`styles.${name}`) || (code.includes('styles[') && code.includes(`'${name}'`));
   expect([...classes].filter(name => !isUsed(name))).toEqual([]);
 });
+
+test('cada variable de tokens.css se usa', () => {
+  const css = globSync('src/**/*.css')
+    .map(file => readFileSync(file, 'utf8'))
+    .join('\n');
+  const tokens = [
+    ...readFileSync('src/styles/tokens.css', 'utf8').matchAll(/^ {2}(--[\w-]+):/gm),
+  ].map(match => match[1]!);
+  expect(tokens.length).toBeGreaterThan(10);
+  expect(tokens.filter(token => !css.includes(`var(${token})`))).toEqual([]);
+});
