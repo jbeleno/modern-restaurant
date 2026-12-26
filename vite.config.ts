@@ -9,9 +9,9 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: './src/setupTests.js',
+    setupFiles: ['./src/setupTests.js', './tests/setup.ts'],
     coverage: {
-      include: ['src/**/*.{js,jsx}'],
+      include: ['src/**/*.{js,jsx,ts,tsx}'],
       exclude: ['src/main.jsx', 'src/setupTests.js', 'src/**/*.test.{js,jsx}'],
       thresholds: { branches: 50, functions: 50, lines: 50, statements: 50 },
     },

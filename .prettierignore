@@ -1,3 +1,5 @@
-dist/
-coverage/
+dist
+dist-ssr
+coverage
 package-lock.json
+src/photos/index.json
