@@ -6,7 +6,7 @@ import { App } from './App';
 import { menu } from './content/menu';
 import { restaurant } from './content/restaurant';
 import { assertContent } from './content/schema';
-import { NotFound } from './features/site/NotFound';
+import { NotFound } from './features/cover/NotFound';
 import { robotsTxt, sitemapXml } from './seo/crawlers';
 import { OG_IMAGE, headTags } from './seo/head';
 import { restaurantJsonLd } from './seo/restaurantJsonLd';

@@ -20,8 +20,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  max-width: 32rem;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  max-width: 24rem;
 }
 
 .grid .chip {

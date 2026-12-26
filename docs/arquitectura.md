@@ -44,7 +44,7 @@ erDiagram
 
 ## Decisiones
 
-- **Prerenderizado propio, sin framework.** Es una sola página; `react-dom/static` y un script de 25 líneas bastan.
+- **Prerenderizado propio, sin framework.** Es una sola página; `react-dom/static` y un script corto bastan.
 - **La hora no se hornea.** El servidor de build no sabe cuándo se verá la página: «Abierto ahora», los días y las horas se pintan al hidratar.
 - **Fecha y hora locales del restaurante.** Una reserva guarda `2026-12-31` y `20:00`, no un instante; solo se convierte a UTC al exportar el `.ics`.
 - **Precios en pesos enteros.** El peso no se usa con decimales y así no hay errores de redondeo.

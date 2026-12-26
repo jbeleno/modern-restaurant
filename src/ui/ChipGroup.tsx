@@ -22,7 +22,7 @@ interface ChipGroupProps<T extends string | number> {
   rows: readonly ChipRow<T>[];
   value: T | null;
   onChange: (value: T) => void;
-  /** `strip`: una fila que se desliza con el dedo. `grid`: cuatro columnas iguales. */
+  /** `strip`: una fila que se desliza con el dedo. `grid`: columnas iguales, cuatro si caben. */
   layout: 'strip' | 'grid';
   error?: string | undefined;
 }

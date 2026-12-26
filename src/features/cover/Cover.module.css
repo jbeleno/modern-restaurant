@@ -3,7 +3,7 @@
 
   position: relative;
   height: calc(100svh - var(--header));
-  min-height: 34rem;
+  min-height: 20rem;
   max-height: 64rem;
   overflow: clip;
   background: var(--gold);
@@ -20,7 +20,7 @@
   inset: 3svh 0 auto;
   display: flex;
   justify-content: center;
-  font: 900 min(52vw, calc((100svh - var(--header) - var(--foot)) * 1.15)) / 0.76
+  font: 900 min(52vw, calc((100svh - var(--header) - var(--foot)) * 1.05)) / 0.76
     var(--font-display);
   text-wrap: nowrap;
   user-select: none;
@@ -56,8 +56,24 @@
 
 .title {
   margin-bottom: 0.5rem;
-  font-size: clamp(2rem, 1rem + 2vw, 3rem);
+  font-size: clamp(1.5rem, 3.1vw, 3rem);
   line-height: 1;
+}
+
+.missing {
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+  justify-items: start;
+  min-height: 100svh;
+  padding: var(--gutter);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.missingTitle {
+  max-width: 8em;
+  font-size: var(--display-lg);
 }
 
 @media (max-width: 51.99rem) {

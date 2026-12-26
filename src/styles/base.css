@@ -57,6 +57,7 @@ a {
 h1,
 h2,
 h3 {
+  overflow-wrap: anywhere;
   font-family: var(--font-display);
   font-weight: 900;
   line-height: 0.95;

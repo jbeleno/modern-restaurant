@@ -12,11 +12,12 @@
 }
 
 .home {
+  flex: none;
   padding-block: 0.5rem;
 }
 
 .logo {
-  width: 6.75rem;
+  width: min(6.75rem, 34vw);
 }
 
 .nav {
@@ -54,6 +55,13 @@
 
 @media (max-width: 27rem) {
   .nav a:last-child {
+    display: none;
+  }
+}
+
+/* Pantallas de menos de 320 px o texto muy ampliado. */
+@media (max-width: 19rem) {
+  .nav a:nth-child(2) {
     display: none;
   }
 }

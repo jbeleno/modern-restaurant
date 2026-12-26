@@ -67,3 +67,20 @@
   color: var(--leather);
   transform: scale(0.95);
 }
+
+@media (max-width: 19rem) {
+  .dish {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .price,
+  .action {
+    justify-self: start;
+  }
+}
+
+@media (scripting: none) {
+  .action {
+    display: none;
+  }
+}

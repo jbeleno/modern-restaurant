@@ -13,10 +13,10 @@
   --text-md: 1.1875rem;
   --text-lg: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
   --display-sm: clamp(1.625rem, 1.5rem + 0.6vw, 2rem);
-  --display-md: clamp(2.5rem, 2rem + 2.2vw, 4rem);
-  --display-lg: clamp(4rem, 2.5rem + 7vw, 9rem);
+  --display-md: clamp(min(2.5rem, 13vw), 2rem + 2.2vw, 4rem);
+  --display-lg: clamp(min(4rem, 20vw), 2.5rem + 7vw, 9rem);
 
-  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --gutter: clamp(min(1.25rem, 6vw), 4vw, 4rem);
   --section: clamp(5rem, 3rem + 8vw, 10rem);
   --header: 4rem;
   --bar: 5rem;
