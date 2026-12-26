@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { renderApp, resetBrowser } from './renderApp';
 
 afterEach(resetBrowser);
@@ -60,4 +60,35 @@ test('la hoja se cierra con su botón y al tocar fuera', async () => {
   await user.click(openSheet());
   await user.click(dialog);
   expect(dialog.open).toBe(false);
+});
+
+test('el foco no se pierde al añadir el primero ni al quitar el último', async () => {
+  const { user } = await renderApp();
+  add('Lechón Asado').focus();
+  await user.keyboard('{Enter}');
+  await waitFor(() => {
+    expect(screen.getByRole('button', { name: 'Añadir uno: Lechón Asado' })).toHaveFocus();
+  });
+
+  screen.getByRole('button', { name: 'Quitar uno: Lechón Asado' }).focus();
+  await user.keyboard('{Enter}');
+  await waitFor(() => {
+    expect(add('Lechón Asado')).toHaveFocus();
+  });
+});
+
+test('el foco sigue en la hoja al quitar un plato y al vaciarla', async () => {
+  const { user } = await renderApp();
+  await user.click(add('Lechón Asado'));
+  await user.click(add('Jugo de Lulo'));
+  await user.click(openSheet());
+
+  await user.click(sheet().getByRole('button', { name: 'Quitar uno: Jugo de Lulo' }));
+  await waitFor(() => {
+    expect(document.activeElement?.closest('dialog')).not.toBeNull();
+  });
+  await user.click(sheet().getByRole('button', { name: 'Vaciar' }));
+  await waitFor(() => {
+    expect(document.activeElement?.closest('dialog')).not.toBeNull();
+  });
 });

@@ -1,3 +1,7 @@
+.content:focus {
+  outline: none;
+}
+
 .empty {
   display: grid;
   gap: 1.5rem;
