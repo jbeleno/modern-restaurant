@@ -5,7 +5,9 @@
   display: flex;
   gap: 0.75rem;
   padding: 1.75rem var(--gutter) max(0.75rem, env(safe-area-inset-bottom));
-  background: linear-gradient(transparent, rgb(12 7 6 / 0.9) 34%, #0c0706 62%);
+  /* Fondo liso y no degradado: de él toma Safari el color de su propia barra. */
+  background: #0c0706;
+  mask-image: linear-gradient(transparent, black 1.75rem);
   pointer-events: none;
 }
 
