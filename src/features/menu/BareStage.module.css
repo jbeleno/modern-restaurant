@@ -1,0 +1,88 @@
+.stage {
+  --sign: min(23vw, 7.5rem);
+  --edge: calc(var(--nav) + var(--display-lg) + var(--sign) + 3.25rem);
+
+  position: relative;
+  height: calc(var(--edge) + 10rem);
+  overflow: hidden;
+  container-type: size;
+}
+
+.words {
+  display: grid;
+  gap: 0.5rem;
+  padding: calc(var(--nav) + 1.25rem) var(--gutter) 0;
+}
+
+.joke {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+/* Solo se ve la madera hasta donde llega la luz del letrero. */
+.table {
+  position: absolute;
+  top: var(--edge);
+  left: 50%;
+  width: max(150cqw, 40rem);
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  filter: brightness(1.35);
+  mask: radial-gradient(62cqw 10rem at 50% 0, #000 10%, rgb(0 0 0 / 0.55) 50%, transparent);
+}
+
+.sign,
+.reflection {
+  position: absolute;
+  top: calc(var(--edge) - var(--sign) * 0.98);
+  left: 50%;
+  font-size: var(--sign);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.reflection {
+  top: calc(var(--edge) + var(--sign) * 0.02);
+  opacity: 0.42;
+  filter: blur(0.035em);
+  mask: linear-gradient(transparent 15%, #000 82%, transparent);
+  padding-inline: 0.5em;
+  scale: 1 -0.8;
+  transform-origin: 50% 50%;
+}
+
+@media (min-width: 40rem) and (min-aspect-ratio: 1/1) {
+  .stage {
+    --sign: min(11vw, 26svh);
+    --edge: max(54svh, var(--header) + var(--sign) + 4.6vw + 6.25rem);
+
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100svh;
+  }
+
+  .words {
+    padding-top: calc(var(--header) + 1rem);
+  }
+
+  .sign {
+    top: calc(var(--edge) - var(--sign) * 0.92);
+  }
+
+  .reflection {
+    top: calc(var(--edge) + var(--sign) * 0.04);
+    opacity: 0.55;
+  }
+
+  .table {
+    width: max(150cqw, 165svh);
+    filter: brightness(1.1);
+    /* De lado a lado, como las fotos de los platos, y más oscura cuanto más lejos del letrero. */
+    mask:
+      radial-gradient(95cqw 44svh at 50% 0, #000, rgb(0 0 0 / 0.5) 45%, transparent),
+      linear-gradient(90deg, #000 calc(50% + 30cqw), transparent calc(50% + 50cqw));
+    mask-composite: intersect;
+  }
+}

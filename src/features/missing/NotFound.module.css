@@ -1,0 +1,28 @@
+.missing {
+  position: relative;
+  display: grid;
+  align-items: end;
+  height: max(100svh, 34rem);
+  overflow: hidden;
+  container-type: size;
+}
+
+.words {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 40cqh var(--gutter) max(2rem, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgb(12 7 6 / 0.9) 60%);
+}
+
+.words h1 {
+  font-size: var(--display-md);
+}
+
+.hush {
+  display: block;
+  margin-bottom: 0.2em;
+  font-size: min(28cqw, 10rem);
+  line-height: 0.9;
+}

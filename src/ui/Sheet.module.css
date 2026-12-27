@@ -3,17 +3,21 @@
   inset: auto 0 0;
   width: 100%;
   max-width: none;
-  max-height: 88dvh;
+  max-height: 92dvh;
   padding: 0;
   border: 0;
+  border-radius: 0.875rem 0.875rem 0 0;
   overflow: visible;
-  background: var(--ivory);
+  background: var(--paper);
   color: var(--ink);
+
+  --button-fill: var(--ink);
+  --button-text: var(--bright-brass);
   overscroll-behavior: contain;
 }
 
 .sheet::backdrop {
-  background: rgb(35 31 34 / 0.7);
+  background: rgb(10 7 6 / 0.72);
 }
 
 /* Prolonga el papel por debajo: al tirar hacia arriba no asoma el fondo. */
@@ -27,8 +31,12 @@
 
 .panel {
   max-height: inherit;
-  padding: 0 var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+  border-radius: inherit;
+  padding: 0 var(--gutter) var(--sheet-end);
   overflow-y: auto;
+  overscroll-behavior: contain;
+
+  --sheet-end: calc(1.5rem + env(safe-area-inset-bottom));
 }
 
 .header {
@@ -40,7 +48,8 @@
   justify-content: space-between;
   margin-inline: calc(var(--gutter) * -1);
   padding: 1.25rem var(--gutter) 0.75rem;
-  background: var(--ivory);
+  border-radius: 0.875rem 0.875rem 0 0;
+  background: var(--paper);
   touch-action: none;
   user-select: none;
 }
@@ -51,6 +60,7 @@
   left: 50%;
   width: 2.75rem;
   height: 4px;
+  border-radius: 2px;
   background: currentcolor;
   opacity: 0.35;
   transform: translateX(-50%);
@@ -75,10 +85,16 @@
   .sheet {
     --gutter: 2rem;
 
-    inset: 0 0 0 auto;
-    width: 28rem;
-    height: 100dvh;
-    max-height: none;
+    inset: 1rem 1rem auto auto;
+    width: 30rem;
+    max-height: calc(100dvh - 2rem);
+    border-radius: 0.875rem;
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.6);
+  }
+
+  /* Al lado se ve la página entera: más apagada, para que el letrero grande no compita. */
+  .sheet::backdrop {
+    background: rgb(10 7 6 / 0.86);
   }
 
   .sheet::after,
@@ -86,8 +102,18 @@
     display: none;
   }
 
-  .panel {
-    height: 100%;
+  .title {
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-height: 30rem) {
+  .header {
+    padding-block: 0.75rem 0.25rem;
+  }
+
+  .title {
+    font-size: var(--display-sm);
   }
 }
 
@@ -121,12 +147,12 @@
 
   @media (min-width: 52rem) {
     .sheet:not([open]) {
-      translate: 100% 0;
+      translate: calc(100% + 2rem) 0;
     }
 
     @starting-style {
       .sheet[open] {
-        translate: 100% 0;
+        translate: calc(100% + 2rem) 0;
       }
     }
   }

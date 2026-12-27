@@ -1,48 +1,68 @@
 .booking {
+  position: relative;
+  margin-top: 6rem;
+  overflow-x: clip;
+}
+
+.paper {
+  --button-fill: var(--ink);
+  --button-text: var(--bright-brass);
+
+  position: relative;
+  z-index: 1;
   display: grid;
-  gap: 3rem clamp(2rem, 8vw, 8rem);
-  padding: var(--section) var(--gutter);
-  background: var(--gold);
+  gap: 1.25rem;
+  margin: calc(var(--overlap) * -1) 0.75rem 0;
+  padding: 1.5rem 1.25rem 1.75rem;
+  border-radius: var(--radius);
+  background: var(--paper);
   color: var(--ink);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.55);
+
+  --overlap: 24svh;
+  --bleed: 1.25rem;
 }
 
 .title {
-  font-size: var(--display-lg);
-  line-height: 0.85;
+  font-size: var(--display-md);
 }
 
 .title:focus {
   outline: none;
 }
 
-.content {
-  display: grid;
-  gap: 2rem;
-  align-content: start;
-  min-width: 0;
-}
-
-.notice {
-  padding: 0.75rem 1rem;
-  border: 2px solid var(--ink);
-}
-
-.undo {
-  min-height: var(--tap);
-  padding: 0 0.25rem;
-  border: 0;
-  background: none;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.demo {
-  max-width: 34rem;
-}
-
 @media (min-width: 52rem) {
   .booking {
-    grid-template-columns: minmax(18rem, 1fr) minmax(0, 1.7fr);
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+  }
+
+  .paper {
+    justify-self: end;
+    width: min(30rem, 42vw);
+    gap: 0.75rem;
+    margin: calc(var(--header) + 1rem) var(--gutter) 1rem 0;
+    padding: 1.5rem 2rem;
+
+    --bleed: 2rem;
+  }
+}
+
+/* Guardada, la reserva es el cartelito de la mesa. */
+.paper[data-booked='true'] {
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper[data-booked='true'] {
+    animation: stand 520ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  @keyframes stand {
+    from {
+      transform: perspective(60rem) translateY(-3rem) rotateX(38deg);
+      opacity: 0;
+    }
   }
 }

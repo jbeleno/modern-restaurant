@@ -4,8 +4,9 @@
   left: 0.5rem;
   z-index: 20;
   padding: 0.75rem 1.25rem;
-  background: var(--ink);
-  color: var(--gold);
+  border-radius: var(--radius);
+  background: var(--night);
+  color: var(--bright-brass);
   font-weight: 700;
 }
 

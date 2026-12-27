@@ -1,0 +1,60 @@
+.neon {
+  position: absolute;
+  top: 49.5cqh;
+  left: 50cqw;
+  display: flex;
+  gap: 0.2em;
+  font-size: min(17cqw, 10cqh);
+  transform: translate3d(
+    calc(-50% + var(--look-x) * 0.75px),
+    calc(var(--look-y) * 0.75px - var(--down) * 34cqh),
+    0
+  );
+  opacity: calc(1 - var(--down) * 2.2);
+  pointer-events: none;
+}
+
+/* El muro se apaga un poco detrás del letrero para que se lea. */
+.neon::before {
+  position: absolute;
+  inset: -0.35em -0.6em;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(14 6 3 / 0.8), transparent);
+  content: '';
+}
+
+@media (min-aspect-ratio: 48/100) {
+  .neon {
+    top: 45cqh;
+  }
+}
+
+@media (min-width: 52rem), (min-aspect-ratio: 5/4) {
+  .neon {
+    top: 37cqh;
+    left: 0;
+    display: grid;
+    gap: 0;
+    justify-items: start;
+    padding-left: var(--gutter);
+    font-size: min(11.75cqw, 21cqh);
+    line-height: 0.82;
+    transform: translate3d(
+      calc(var(--look-x) * 0.75px),
+      calc(var(--look-y) * 0.75px - var(--down) * 34cqh),
+      0
+    );
+  }
+
+  .neon span + span {
+    margin-left: 0.32em;
+  }
+}
+
+/* Móvil tumbado: las dos palabras caben entre el logo y la mesa. */
+@media (min-aspect-ratio: 5/4) and (max-height: 30rem) {
+  .neon {
+    top: 27cqh;
+    font-size: 18cqh;
+  }
+}

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { menu } from '../../content/menu';
 import { restaurant } from '../../content/restaurant';
 import { formatCop } from '../../domain/money';
@@ -10,30 +10,60 @@ import {
   withPeople,
   withQuantity,
 } from '../../domain/order';
-import { useStore } from '../../lib/persistentStore';
+import type { Order } from '../../domain/order';
+import { useStore } from '../../lib/store';
 import { Button, LinkButton } from '../../ui/Button';
 import { Sheet } from '../../ui/Sheet';
 import { Stepper } from '../../ui/Stepper';
+import { UndoNotice } from '../../ui/UndoNotice';
+import { ReserveLink } from '../booking/ReserveLink';
+import { useActiveReservation } from '../booking/useActiveReservation';
 import { orderStore } from '../site/stores';
 import styles from './OrderSheet.module.css';
 
-export function OrderSheet({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+interface OrderSheetProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onReserve: () => void;
+}
+
+export function OrderSheet({ isOpen, onClose, onReserve }: OrderSheetProps) {
   const order = useStore(orderStore);
   const bill = billFor(order, menu);
   const { maxParty } = restaurant.booking;
+  const hasTable = useActiveReservation() !== null;
+  /** La cuenta que había antes de vaciarla. */
+  const [emptied, setEmptied] = useState<Order | null>(null);
   const content = useRef<HTMLDivElement>(null);
+  const close = () => {
+    setEmptied(null);
+    onClose();
+  };
   /** Lo pulsado desaparece con su línea: sin esto, el foco se sale de la hoja. */
   const keepFocus = () => {
     requestAnimationFrame(() => content.current?.focus());
   };
 
   return (
-    <Sheet isOpen={isOpen} onClose={onClose} title="Mi mesa">
+    <Sheet isOpen={isOpen} onClose={close} title="La cuenta">
       <div ref={content} tabIndex={-1} className={styles.content}>
         {bill.count === 0 ? (
           <div className={styles.empty}>
-            <p>Aquí va la cuenta de lo que añadas de la carta.</p>
-            <LinkButton href="#carta" onClick={onClose}>
+            {emptied && (
+              <UndoNotice
+                onUndo={() => {
+                  orderStore.set(emptied);
+                  setEmptied(null);
+                  keepFocus();
+                }}
+              >
+                Cuenta vacía.
+              </UndoNotice>
+            )}
+            <p>
+              Aquí va la cuenta de lo que añada de la carta. Por ahora es la más barata de Neiva.
+            </p>
+            <LinkButton href="#carta" onClick={close}>
               Ver la carta
             </LinkButton>
           </div>
@@ -50,14 +80,17 @@ export function OrderSheet({ isOpen, onClose }: { isOpen: boolean; onClose: () =
                     max={MAX_PER_DISH}
                     onChange={next => {
                       orderStore.set(withQuantity(order, dish.id, next));
-                      if (next === 0) keepFocus();
+                      if (next > 0) return;
+                      setEmptied(order);
+                      keepFocus();
                     }}
                   />
                 </li>
               ))}
             </ul>
             <div className={styles.people}>
-              <span>¿Cuántos son?</span>
+              {/* Con la mesa guardada ya se sabe cuántos van: aquí se divide. */}
+              <span>{hasTable ? '¿Entre cuántos pagan?' : '¿Cuántos son?'}</span>
               <Stepper
                 label="personas"
                 value={order.people}
@@ -94,13 +127,15 @@ export function OrderSheet({ isOpen, onClose }: { isOpen: boolean; onClose: () =
                 <dd>{formatCop(bill.perPerson)}</dd>
               </div>
             </dl>
+            <p className={styles.advice}>
+              Haga cuentas ahora: después del postre nadie sabe sumar.
+            </p>
             <div className={styles.actions}>
-              <LinkButton href="#reservar" onClick={onClose}>
-                Reservar mesa para {order.people}
-              </LinkButton>
+              <ReserveLink onReserve={onReserve}>Reservar mesa para {order.people}</ReserveLink>
               <Button
                 look="line"
                 onClick={() => {
+                  setEmptied(order);
                   orderStore.set({ ...EMPTY_ORDER, people: order.people });
                   keepFocus();
                 }}

@@ -23,7 +23,14 @@ const uniqueIds = (items: readonly { id: string }[]) =>
   new Set(items.map(item => item.id)).size === items.length;
 
 export const menuSchema = z
-  .array(z.strictObject({ id: slug, title: z.string().min(1), dishes: z.array(dish).min(1) }))
+  .array(
+    z.strictObject({
+      id: slug,
+      title: z.string().min(1),
+      short: z.string().min(1).max(18).optional(),
+      dishes: z.array(dish).min(1),
+    })
+  )
   .min(1)
   .refine(uniqueIds, 'Hay dos secciones con el mismo id')
   .refine(

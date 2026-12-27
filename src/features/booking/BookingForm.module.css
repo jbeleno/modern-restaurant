@@ -1,13 +1,13 @@
 .form {
-  display: grid;
-  gap: 2rem;
-
-  --bleed: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
+  min-width: 0;
 }
 
 .field {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.625rem;
 }
 
 .field label {
@@ -16,31 +16,99 @@
 
 .field input {
   width: 100%;
-  max-width: 24rem;
-  min-height: 3.5rem;
+  min-height: 3.25rem;
   padding: 0 1rem;
-  border: 2px solid var(--ink);
-  border-radius: 0;
-  background: var(--ivory);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: #fffaf0;
 }
 
 .error {
-  color: var(--error-on-gold);
+  color: var(--error);
   font-weight: 700;
 }
 
-.submit {
-  min-height: 3.5rem;
-  font-size: var(--text-lg);
+.finish {
+  display: grid;
+  gap: 0.625rem;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.actions > * {
+  flex: 1 0 auto;
+  padding-inline: 1rem;
+}
+
+/* En la hoja el botón no se pierde de vista mientras se elige. */
+dialog .finish {
+  position: sticky;
+  bottom: calc(var(--sheet-end) * -1);
+  z-index: 1;
+  margin: 0 calc(var(--bleed) * -1);
+  padding: 0.75rem var(--bleed) max(0.75rem, env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(36 26 21 / 0.25);
+  background: var(--paper);
+}
+
+.summary {
+  line-height: 1.3;
+}
+
+.summary small {
+  display: block;
+  font-size: var(--text-sm);
+}
+
+/* En un portátil las cuatro respuestas caben sin bajar, también los días con almuerzo. */
 @media (min-width: 52rem) {
   .form {
-    --bleed: 4px;
+    gap: 0.875rem;
   }
 
-  .submit {
-    justify-self: start;
-    padding-inline: 2.5rem;
+  .finish {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin: -0.75rem calc(var(--bleed) * -1) -1.5rem;
+    padding: 0.75rem var(--bleed) 1.5rem;
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--paper);
   }
+
+  .form :is(input, .error) {
+    scroll-margin-bottom: 11rem;
+  }
+
+  dialog .form {
+    padding-top: 0.875rem;
+  }
+
+  dialog .finish {
+    margin-bottom: calc(var(--sheet-end) * -1);
+    padding-bottom: var(--sheet-end);
+  }
+}
+
+/* Tumbado, el botón va al lado y deja ver las horas. */
+@media (max-height: 30rem) and (min-width: 40rem) {
+  dialog .finish {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 1.5rem;
+  }
+}
+
+/* Lo que pide el foco al fallar se ve entero, con su error. */
+.form :is(input, .error) {
+  scroll-margin-block: 10rem 2rem;
+}
+
+/* En la hoja, además, por encima del botón pegado. */
+dialog .form :is(input, .error) {
+  scroll-margin-block: 7rem 13rem;
 }

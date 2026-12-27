@@ -7,12 +7,11 @@ import { toIcs } from '../../domain/ics';
 import { formatCop } from '../../domain/money';
 import { billFor } from '../../domain/order';
 import { downloadFile } from '../../lib/downloadFile';
-import { useStore } from '../../lib/persistentStore';
+import { useStore } from '../../lib/store';
 import { Button } from '../../ui/Button';
 import { orderStore } from '../site/stores';
 import styles from './BookingTicket.module.css';
-
-const people = (count: number) => (count === 1 ? '1 persona' : `${count} personas`);
+import { people } from './options';
 
 function calendarFile(reservation: Reservation): string {
   return toIcs({
@@ -46,7 +45,7 @@ export function BookingTicket({ reservation, onEdit, onCancel }: BookingTicketPr
       {bill.count > 0 && (
         <p>
           Con {bill.count === 1 ? '1 plato apuntado' : `${bill.count} platos apuntados`}:{' '}
-          {formatCop(bill.subtotal)}
+          {formatCop(bill.total)}
         </p>
       )}
       <div className={styles.actions}>

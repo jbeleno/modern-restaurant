@@ -1,0 +1,23 @@
+/* Encendido del todo salvo que alguien diga cuánta noche hay en `--evening`. */
+.neon {
+  --lit: var(--evening, 1);
+  --tube: color-mix(in srgb, #fff3dc calc(var(--lit) * 100%), #e9ddc8);
+
+  color: var(--tube);
+  font-family: var(--font-neon);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-shadow:
+    0 0 0.04em rgb(255 214 150 / calc(var(--lit) * 0.9)),
+    0 0 0.16em rgb(255 128 40 / calc(var(--lit) * 0.95)),
+    0 0 0.42em rgb(255 92 20 / calc(var(--lit) * 0.85)),
+    0 0 0.95em rgb(255 84 16 / calc(var(--lit) * 0.7)),
+    0 0.02em 0.04em rgb(0 0 0 / calc((1 - var(--lit)) * 0.9)),
+    0 0 0.35em rgb(20 6 0 / calc((1 - var(--lit)) * 0.75));
+  -webkit-text-stroke: 0.012em var(--tube);
+}
+
+.neon span {
+  overflow-wrap: normal;
+}

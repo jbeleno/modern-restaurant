@@ -1,0 +1,20 @@
+/* La escena WebGL lee de aquí dónde pintar. */
+.frame {
+  --photo-height: max(96cqh, 128cqw);
+
+  position: absolute;
+  top: calc(var(--photo-height) * -0.08);
+  left: calc(50cqw - var(--photo-height) * 0.8 * 0.53);
+  width: calc(var(--photo-height) * 0.8002);
+  height: var(--photo-height);
+  transform: translate3d(0, calc(var(--down, 0) * -34cqh), 0);
+}
+
+@media (min-width: 52rem), (min-aspect-ratio: 5/4) {
+  .frame {
+    --photo-height: max(130cqw, 150cqh);
+
+    top: calc(var(--photo-height) * -0.222);
+    left: calc(50cqw - var(--photo-height) * 0.8 * 0.5);
+  }
+}

@@ -13,7 +13,7 @@ test('hay módulos que revisar', () => {
 });
 
 test.each(modules)('%s no tiene clases sin usar', file => {
-  const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\/|url\([^)]*\)/g, '');
   const classes = new Set([...css.matchAll(/\.([a-zA-Z][\w-]*)/g)].map(match => match[1]!));
   const code = components
     .filter(component => {

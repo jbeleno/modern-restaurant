@@ -2,6 +2,7 @@
   display: inline-block;
   padding-inline: 0.5em;
   border: 1px solid currentcolor;
+  border-radius: 1em;
   font-size: 0.9375rem;
   line-height: 1.4;
 }

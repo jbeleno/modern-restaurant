@@ -1,34 +1,36 @@
 import { menu } from '../../content/menu';
 import { formatCop } from '../../domain/money';
 import { billFor } from '../../domain/order';
-import { useStore } from '../../lib/persistentStore';
-import { useVisibleSection } from '../../lib/useVisibleSection';
-import { LinkButton } from '../../ui/Button';
-import { useActiveReservation } from '../booking/useActiveReservation';
+import { useStore } from '../../lib/store';
+import { useSomeInView } from '../../lib/useSomeInView';
+import { ReserveLink } from '../booking/ReserveLink';
 import styles from './BottomBar.module.css';
 import { orderStore } from './stores';
 
-const BOOKING = ['reservar'];
 /** El formulario cuenta como visible desde que asoma por encima de la barra. */
 const ABOVE_BAR = '0px 0px -20% 0px';
 
-/** Barra al alcance del pulgar, solo en el móvil. Se aparta al llegar al formulario. */
-export function BottomBar({ onOpenOrder }: { onOpenOrder: () => void }) {
-  const { count, subtotal } = billFor(useStore(orderStore), menu);
-  const isBooking = useVisibleSection(BOOKING, ABOVE_BAR) !== null;
-  const reservation = useActiveReservation();
-  const bookLabel = count > 0 ? 'Reservar' : 'Reservar mesa';
+interface BottomBarProps {
+  onOpenOrder: () => void;
+  onReserve: () => void;
+}
+
+/** Barra al alcance del pulgar, solo en el móvil. Se aparta si ya hay otro botón de reservar a la vista. */
+export function BottomBar({ onOpenOrder, onReserve }: BottomBarProps) {
+  const { count, total } = billFor(useStore(orderStore), menu);
+  const hasButton = useSomeInView('[data-cta]') !== false;
+  // Con un plato a la vista ya está puesta: si saliera al añadirlo, taparía lo que se acaba de tocar.
+  const hasDishes = useSomeInView('[data-dish]') === true;
+  const isBooking = useSomeInView('#reservar', ABOVE_BAR) !== false;
   return (
-    <div className={styles.bar} inert={isBooking}>
+    <div className={styles.bar} inert={isBooking || (hasButton && !hasDishes)}>
       {count > 0 && (
         <button type="button" className={styles.order} onClick={onOpenOrder}>
-          <span className={styles.name}>Mi mesa ({count})</span>
-          <span>{formatCop(subtotal)}</span>
+          <span className={styles.name}>La cuenta ({count})</span>
+          <span>{formatCop(total)}</span>
         </button>
       )}
-      <LinkButton className={styles.book} href="#reservar">
-        {reservation ? 'Mi reserva' : bookLabel}
-      </LinkButton>
+      <ReserveLink className={styles.book} onReserve={onReserve} />
     </div>
   );
 }

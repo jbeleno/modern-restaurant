@@ -1,152 +1,80 @@
-.cover {
-  --foot: 7.5rem;
+.hero {
+  height: var(--cover);
+}
 
-  position: relative;
-  height: calc(100svh - var(--header));
-  min-height: 20rem;
-  max-height: 64rem;
-  overflow: clip;
-  background: var(--gold);
-  color: var(--ink);
+.stage {
+  --evening: 0.19;
+  --down: 0;
+  --look-x: 0;
+  --look-y: 0;
+
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--night);
+  container-type: size;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  font-variant-numeric: normal;
+}
+
+.stage:active {
+  cursor: grabbing;
 }
 
 .poster {
-  position: absolute;
-  inset: 0;
-}
-
-.shout {
-  position: absolute;
-  inset: 3svh 0 auto;
-  display: flex;
-  justify-content: center;
-  font: 900 min(52vw, calc((100svh - var(--header) - var(--foot)) * 1.05)) / 0.76
-    var(--font-display);
-  text-wrap: nowrap;
-  user-select: none;
-}
-
-.face {
-  position: absolute;
-  bottom: -4%;
-  left: 50%;
-  height: 102%;
-  aspect-ratio: 484 / 980;
-  transform: translateX(-50%);
-}
-
-.face img {
   width: 100%;
   height: 100%;
+  max-width: none;
+  object-fit: fill;
 }
 
-.foot {
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 500ms linear;
+}
+
+.alive .canvas {
+  opacity: 1;
+}
+
+.controls {
   position: absolute;
   inset: auto 0 0;
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  min-height: var(--foot);
-  padding: 0 var(--gutter) 1.75rem;
-}
-
-.foot > * {
-  max-width: 36%;
-}
-
-.title {
-  margin-bottom: 0.5rem;
-  font-size: clamp(1.5rem, 3.1vw, 3rem);
-  line-height: 1;
-}
-
-.missing {
+  z-index: 4;
   display: grid;
-  gap: 1.5rem;
-  align-content: center;
-  justify-items: start;
-  min-height: 100svh;
-  padding: var(--gutter);
-  background: var(--gold);
-  color: var(--ink);
+  gap: 0.5rem;
+  padding: 1.75rem var(--gutter) max(1rem, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgb(12 7 6 / 0.88) 26%, rgb(12 7 6 / 0.96));
 }
 
-.missingTitle {
-  max-width: 8em;
-  font-size: var(--display-lg);
+.reserve {
+  width: 100%;
 }
 
-@media (max-width: 51.99rem) {
-  .cover {
-    --foot: 6rem;
-
-    height: calc(100svh - var(--header) - var(--bar));
-    min-height: 28rem;
+@media (min-width: 52rem), (min-aspect-ratio: 5/4) {
+  .controls {
+    grid-template-columns: minmax(0, 27rem) auto;
+    gap: 2rem;
+    align-items: end;
+    justify-content: start;
+    padding: 6rem var(--gutter) 2.25rem;
+    background: linear-gradient(transparent, rgb(12 7 6 / 0.82) 70%);
   }
 
-  .poster {
-    bottom: var(--foot);
-    overflow: clip;
-  }
-
-  .shout {
-    inset: 0;
-    flex-direction: column;
-    align-items: center;
-    font-size: min(103vw, calc((100svh - var(--header) - var(--bar) - var(--foot)) * 0.66));
-    line-height: 0.74;
-  }
-
-  .face {
-    top: 12%;
-    bottom: auto;
-    height: 112%;
-  }
-
-  .foot {
-    align-items: start;
-    padding: 1rem var(--gutter) 0;
-  }
-
-  .foot > * {
-    max-width: none;
-  }
-
-  .title {
-    margin-bottom: 0.25rem;
-    font-size: min(8.4vw, 2.75rem);
-    white-space: nowrap;
-  }
-
-  .toMenu {
-    display: none;
+  .reserve {
+    width: auto;
   }
 }
 
-/* Al bajar, la cara se hunde más despacio que las letras: el cartel se abre en dos planos. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .face,
-    .shout {
-      animation: sink linear both;
-      animation-timeline: scroll();
-      animation-range: 0 100svh;
-    }
-
-    .shout {
-      animation-name: rise;
-    }
-
-    @keyframes sink {
-      to {
-        transform: translate(-50%, 12%);
-      }
-    }
-
-    @keyframes rise {
-      to {
-        transform: translateY(-12%);
-      }
-    }
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    --evening: 1;
   }
 }

@@ -56,6 +56,17 @@ export const bookableDates = (
     date => slotsOn(date, hours, policy, clock).length > 0
   );
 
+/** La hora ofrecida más cercana a `minutes`, si no se aleja más de un turno. */
+export function nearestSlot(
+  slots: readonly LocalTime[],
+  minutes: number,
+  { slotMinutes }: BookingPolicy
+): LocalTime | null {
+  const distance = (slot: LocalTime) => Math.abs(toMinutes(slot) - minutes);
+  const [nearest] = slots.toSorted((a, b) => distance(a) - distance(b));
+  return nearest !== undefined && distance(nearest) <= slotMinutes ? nearest : null;
+}
+
 /** Una reserva deja de contar cuando la mesa ya se habría levantado. */
 export const isOver = (
   { date, time }: Pick<Reservation, 'date' | 'time'>,

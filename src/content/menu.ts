@@ -4,11 +4,12 @@ export const menu: Menu = [
   {
     id: 'platos-principales',
     title: 'Platos principales',
+    short: 'Principales',
     dishes: [
       {
         id: 'sancocho-gallina',
         name: 'Sancocho de Gallina',
-        description: 'Sopa tradicional huilense con gallina criolla, yuca, plátano y cilantro.',
+        description: 'Gallina criolla, yuca, plátano y cilantro. Arregla lo de anoche.',
         price: 18_000,
         ingredients: [
           'Gallina criolla',
@@ -24,7 +25,7 @@ export const menu: Menu = [
       {
         id: 'lechon-asado',
         name: 'Lechón Asado',
-        description: 'Lechón tierno asado lentamente con especias tradicionales de la región.',
+        description: 'Asado lento, con ajo y comino. El afán lo pone usted.',
         price: 25_000,
         ingredients: [
           'Lechón tierno',
@@ -39,7 +40,7 @@ export const menu: Menu = [
       {
         id: 'bandeja-paisa',
         name: 'Bandeja Paisa',
-        description: 'Plato tradicional con frijoles, arroz, carne, chicharrón, huevo y aguacate.',
+        description: 'Frijoles, arroz, carne, chicharrón, huevo y aguacate. Cancele la tarde.',
         price: 22_000,
         ingredients: [
           'Frijoles rojos',
@@ -54,14 +55,14 @@ export const menu: Menu = [
       {
         id: 'pescado-frito',
         name: 'Pescado Frito',
-        description: 'Pescado fresco del río Magdalena frito dorado con patacones y ensalada.',
+        description: 'Del río Magdalena, con patacones y ensalada. Con la mano sabe mejor.',
         price: 20_000,
         ingredients: ['Pescado fresco', 'Patacones', 'Ensalada mixta', 'Limón', 'Ajo', 'Cilantro'],
       },
       {
         id: 'arroz-pollo',
         name: 'Arroz con Pollo',
-        description: 'Arroz con pollo campesino, verduras frescas y especias tradicionales.',
+        description: 'Pollo campesino y verduras frescas. Casi como el de su mamá. No le cuente.',
         price: 16_000,
         ingredients: [
           'Pollo campesino',
@@ -78,11 +79,12 @@ export const menu: Menu = [
   {
     id: 'especialidades',
     title: 'Especialidades huilenses',
+    short: 'Huilenses',
     dishes: [
       {
         id: 'tamal-huilense',
         name: 'Tamal Huilense',
-        description: 'Tamal tradicional envuelto en hoja de plátano con carne y verduras.',
+        description: 'Carne y verduras en hoja de plátano. La hoja no se come, por si acaso.',
         price: 8_000,
         ingredients: [
           'Masa de maíz',
@@ -97,28 +99,28 @@ export const menu: Menu = [
       {
         id: 'arepa-choclo',
         name: 'Arepa de Choclo',
-        description: 'Arepa dulce de maíz tierno con queso fresco y mantequilla.',
+        description: 'De maíz tierno, con queso fresco y mantequilla. Sí, los dos.',
         price: 6_000,
         ingredients: ['Maíz tierno', 'Queso fresco', 'Mantequilla', 'Sal', 'Azúcar'],
       },
       {
         id: 'empanadas-pipian',
         name: 'Empanadas de Pipián',
-        description: 'Empanadas fritas rellenas de pipián, una especialidad local.',
+        description: 'Fritas y rellenas de pipián. Nadie pide una.',
         price: 4_000,
         ingredients: ['Masa de maíz', 'Pipián molido', 'Cebolla', 'Ajo', 'Comino', 'Aceite'],
       },
       {
         id: 'chicha-maiz',
         name: 'Chicha de Maíz',
-        description: 'Bebida tradicional fermentada de maíz, refrescante y natural.',
+        description: 'Maíz fermentado, panela y canela. Entra fácil: vaya despacio.',
         price: 5_000,
         ingredients: ['Maíz fermentado', 'Agua', 'Panela', 'Canela', 'Clavos de olor'],
       },
       {
         id: 'dulce-leche',
         name: 'Dulce de Leche',
-        description: 'Postre tradicional colombiano con leche condensada y canela.',
+        description: 'Con canela y vainilla. Para el que dijo que no quería postre.',
         price: 7_000,
         ingredients: ['Leche condensada', 'Canela', 'Clavos de olor', 'Vainilla'],
       },
@@ -131,28 +133,28 @@ export const menu: Menu = [
       {
         id: 'cafe-huilense',
         name: 'Café Huilense',
-        description: 'Café de la región Huila, reconocido por su calidad y sabor único.',
+        description: 'Del Huila. De dónde más.',
         price: 3_000,
         ingredients: ['Café Huila', 'Agua filtrada', 'Azúcar', 'Leche'],
       },
       {
         id: 'jugo-lulo',
         name: 'Jugo de Lulo',
-        description: 'Jugo natural de lulo, fruta tropical de la región.',
+        description: 'Lulo fresco, agua, azúcar y hielo. Despierta a cualquiera.',
         price: 4_000,
         ingredients: ['Lulo fresco', 'Agua', 'Azúcar', 'Hielo'],
       },
       {
         id: 'arequipe',
         name: 'Arequipe',
-        description: 'Dulce de leche tradicional servido con galletas caseras.',
+        description: 'Con galletas caseras. La cuchara también vale.',
         price: 6_000,
         ingredients: ['Leche', 'Azúcar', 'Bicarbonato', 'Galletas caseras'],
       },
       {
         id: 'tres-leches',
         name: 'Tres Leches',
-        description: 'Postre tradicional con tres tipos de leche y canela.',
+        description: 'Bizcocho, tres leches y canela. La dieta empieza el lunes.',
         price: 8_000,
         ingredients: [
           'Leche evaporada',
@@ -165,7 +167,7 @@ export const menu: Menu = [
       {
         id: 'agua-panela',
         name: 'Agua de Panela',
-        description: 'Bebida refrescante tradicional con panela y limón.',
+        description: 'Con limón y hielo. La de su abuela, pero con mesero.',
         price: 2_000,
         ingredients: ['Panela', 'Agua', 'Limón', 'Hielo'],
       },

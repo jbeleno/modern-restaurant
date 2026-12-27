@@ -1,81 +1,145 @@
 .dish {
+  /* El sitio del contador se guarda siempre: añadir no mueve el texto. */
+  --counter: calc(var(--tap) * 2 + 2rem + 3px);
+
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.5rem 1.5rem;
+  grid-template:
+    'name name action'
+    'price featured action'
+    'about about about' / auto minmax(0, 1fr) minmax(var(--counter), auto);
+  gap: 0.25rem 0.5rem;
   align-items: baseline;
-  padding-block: 1.5rem;
-  border-bottom: 1px solid rgb(247 234 214 / 0.35);
+  padding-block: 0.875rem;
+  border-bottom: 1px solid rgb(249 236 215 / 0.16);
 }
 
-.name,
-.price {
-  font: 900 var(--display-sm) / 1 var(--font-display);
+.name {
+  grid-area: name;
+  font-size: var(--text-lg);
+  line-height: 1.15;
 }
 
 .price {
-  justify-self: end;
+  grid-area: price;
+  color: var(--bright-brass);
+  font-weight: 700;
+  line-height: 1.15;
+  font-size: var(--text-lg);
   white-space: nowrap;
 }
 
-.about {
-  grid-column: 1 / -1;
-  max-width: 32rem;
-}
-
 .featured {
-  color: var(--gold);
-  font-weight: 700;
+  grid-area: featured;
+  line-height: 1.15;
 }
 
-.details {
-  max-width: 28rem;
+.about {
+  grid-area: about;
+  padding-top: 0.25rem;
+  line-height: 1.35;
+  text-wrap: pretty;
 }
 
-.details summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
+.about > p {
+  color: rgb(249 236 215 / 0.86);
+}
+
+/* «Qué lleva» sigue a la frase; lo que abre va debajo, a todo el ancho. */
+.about > p,
+.about details,
+.about summary {
+  display: inline;
+}
+
+.about details p {
+  max-width: 34rem;
+  padding-top: 0.5rem;
+}
+
+.about summary {
+  padding-block: 0.625rem;
   text-decoration: underline;
+  text-decoration-color: rgb(249 236 215 / 0.5);
   text-underline-offset: 0.25em;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.details summary::marker {
-  content: '';
-}
-
-.details summary::-webkit-details-marker {
+.about summary::-webkit-details-marker {
   display: none;
 }
 
 .action {
-  align-self: start;
+  grid-area: action;
+  align-self: center;
   justify-self: end;
+  color: var(--bright-brass);
 }
 
 .add {
-  min-height: var(--tap);
-  padding: 0 1.25rem;
-  border: 2px solid currentcolor;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 1.5px solid currentcolor;
+  border-radius: 50%;
   background: none;
-  font-weight: 700;
   transition: transform var(--press);
 }
 
 .add:active {
-  background: var(--ivory);
-  color: var(--leather);
-  transform: scale(0.95);
+  background: var(--bright-brass);
+  color: var(--night);
+  transform: scale(0.92);
+}
+
+/* Al llegar con el teclado, no se quedan bajo el índice. */
+.action button,
+.about summary {
+  scroll-margin-block: calc(var(--header-now) + var(--nav) + 1rem) 1rem;
+}
+
+/* Aquí «Recomendado» no cabe junto al contador. */
+@media (max-width: 24.25rem) {
+  .dish {
+    grid-template:
+      'name action'
+      'price action'
+      'featured featured'
+      'about about' / minmax(0, 1fr) minmax(var(--counter), auto);
+  }
 }
 
 @media (max-width: 19rem) {
   .dish {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template:
+      'name'
+      'price'
+      'featured'
+      'about'
+      'action' / minmax(0, 1fr);
   }
 
-  .price,
   .action {
     justify-self: start;
+  }
+}
+
+/* Con sitio, el precio va en columna a la derecha. */
+@media (min-width: 60rem) {
+  .dish {
+    grid-template:
+      'name featured price action'
+      'about about about action' / auto minmax(0, 1fr) auto minmax(var(--counter), auto);
+    align-content: start;
+    min-height: var(--row);
+    padding-block: 1.25rem;
+  }
+
+  .name,
+  .price {
+    font-size: 1.5rem;
   }
 }
 

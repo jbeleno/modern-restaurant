@@ -1,0 +1,100 @@
+.window {
+  position: relative;
+  height: 6.75rem;
+  margin-block: 0.25rem 1rem;
+  margin-inline: calc(var(--bleed) * -1);
+  overflow: hidden;
+  background: var(--night);
+  color: var(--cream);
+  container-type: size;
+}
+
+.window[data-booked='true'] {
+  height: 11rem;
+  margin-block: 0;
+}
+
+dialog .window {
+  height: 5.75rem;
+}
+
+/* La franja de los ojos y los faroles. */
+.photo {
+  position: absolute;
+  top: -42cqw;
+  left: -8cqw;
+  width: 116cqw;
+  aspect-ratio: 4 / 5;
+}
+
+.window[data-booked='true'] .photo {
+  top: -46cqw;
+}
+
+/* Con la mesa guardada el letrero se queda encendido, sea la hora que sea. */
+.sign {
+  --evening: 1;
+
+  position: absolute;
+  inset: auto auto 30cqh var(--bleed);
+  font-size: min(33cqh, 14cqw);
+  line-height: 1;
+}
+
+.sign::before {
+  position: absolute;
+  inset: -0.2em 0;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(14 6 3 / 0.88) 35%, transparent);
+  content: '';
+}
+
+.hour {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1rem var(--bleed) 0.25rem;
+  background: linear-gradient(transparent, rgb(12 7 6 / 0.85));
+}
+
+.table {
+  position: absolute;
+  top: 60cqh;
+  left: -10cqw;
+  width: 150cqw;
+  max-width: none;
+  height: auto;
+  filter: brightness(calc(1.1 - var(--evening) * 0.48)) saturate(0.9);
+}
+
+.bowl {
+  position: absolute;
+  right: 1cqw;
+  bottom: 0;
+  width: 84cqh;
+}
+
+@media (max-height: 46rem) {
+  .window,
+  .window[data-booked='true'] {
+    height: 6rem;
+  }
+}
+
+/* Al lado del formulario ya está el patio entero, y tumbado no hay alto para otro. */
+@media (min-width: 52rem) {
+  .window:not([data-booked='true']) {
+    display: none;
+  }
+
+  dialog .window:not([data-booked='true']) {
+    display: block;
+    height: 6.5rem;
+    margin-bottom: 0.625rem;
+  }
+}
+
+@media (max-height: 30rem) {
+  dialog .window:not([data-booked='true']) {
+    display: none;
+  }
+}

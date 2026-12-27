@@ -1,33 +1,4 @@
 {
-  "calderos": {
-    "width": 1056,
-    "height": 661,
-    "widths": [
-      320,
-      480,
-      720,
-      1056
-    ]
-  },
-  "cara": {
-    "width": 484,
-    "height": 980,
-    "widths": [
-      320,
-      484
-    ]
-  },
-  "empanadas": {
-    "width": 1350,
-    "height": 1688,
-    "widths": [
-      320,
-      480,
-      720,
-      1080,
-      1350
-    ]
-  },
   "equipo": {
     "width": 1440,
     "height": 1800,
@@ -40,69 +11,87 @@
     ]
   },
   "espejo": {
-    "width": 1080,
-    "height": 560,
+    "width": 2000,
+    "height": 1075,
     "widths": [
       320,
       480,
       720,
-      1080
+      1080,
+      1440,
+      1440
     ]
   },
   "faroles": {
-    "width": 1080,
-    "height": 430,
+    "width": 1865,
+    "height": 860,
     "widths": [
       320,
       480,
       720,
-      1080
+      1080,
+      1440,
+      1440
     ]
   },
   "jardin": {
-    "width": 750,
-    "height": 400,
+    "width": 1500,
+    "height": 800,
     "widths": [
       320,
       480,
-      750
+      720,
+      1080,
+      1440
     ]
   },
   "mural": {
-    "width": 950,
-    "height": 372,
+    "width": 1254,
+    "height": 744,
     "widths": [
       320,
       480,
       720,
-      950
+      1080,
+      1254
+    ]
+  },
+  "pasta-delante": {
+    "width": 1440,
+    "height": 1799,
+    "widths": [
+      320,
+      480,
+      720,
+      1080,
+      1440
     ]
   },
   "pasta": {
-    "width": 1350,
-    "height": 1687,
+    "width": 1600,
+    "height": 1999,
     "widths": [
       320,
       480,
       720,
       1080,
-      1350
+      1440
     ]
   },
-  "patio": {
-    "width": 1350,
-    "height": 1687,
+  "salmon-delante": {
+    "width": 1440,
+    "height": 1800,
     "widths": [
       320,
       480,
       720,
       1080,
-      1350
+      1440
     ]
   },
   "salmon": {
-    "width": 1440,
-    "height": 1800,
+    "width": 1600,
+    "height": 2000,
     "widths": [
       320,
       480,

@@ -7,6 +7,7 @@ if (typeof window !== 'undefined') {
     vi.fn(
       class {
         observe = vi.fn();
+        unobserve = vi.fn();
         disconnect = vi.fn();
       }
     )
@@ -19,5 +20,6 @@ if (typeof window !== 'undefined') {
     this.open = false;
     this.dispatchEvent(new Event('close'));
   };
-  window.matchMedia = query => ({ matches: false, media: query }) as MediaQueryList;
+  window.matchMedia = query =>
+    Object.assign(new EventTarget(), { matches: false, media: query }) as MediaQueryList;
 }

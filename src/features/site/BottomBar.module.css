@@ -4,13 +4,22 @@
   z-index: 10;
   display: flex;
   gap: 0.75rem;
-  min-height: var(--bar);
-  padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
-  background: var(--gold);
-  color: var(--ink);
-  transition:
-    transform var(--settle),
-    visibility var(--settle);
+  padding: 1.75rem var(--gutter) max(0.75rem, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgb(12 7 6 / 0.9) 34%, #0c0706 62%);
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+
+/* Lo que tapa no se puede tocar a ciegas: solo el degradado deja pasar el dedo. */
+.bar::before {
+  position: absolute;
+  inset: 1.75rem 0 0;
+  z-index: -1;
+  pointer-events: auto;
+  content: '';
 }
 
 .bar[inert] {
@@ -22,10 +31,13 @@
   display: grid;
   flex: 1;
   align-content: center;
-  min-height: var(--tap);
+  min-height: 3.25rem;
   padding: 0 1rem;
-  border: 2px solid currentcolor;
-  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1.5px var(--bright-brass);
+  background: var(--night);
+  color: var(--bright-brass);
   line-height: 1.15;
   text-align: left;
 }
@@ -36,6 +48,14 @@
 
 .book {
   flex: 1;
+  padding-inline: 1rem;
+}
+
+/* Lo que reciba el foco no queda debajo de la barra. */
+@media not (min-width: 52rem) {
+  html:has(.bar:not([inert])) {
+    scroll-padding-bottom: var(--bar);
+  }
 }
 
 @media (min-width: 52rem) {
@@ -44,8 +64,24 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   .bar {
-    transition: none;
+    transition:
+      transform var(--settle),
+      visibility var(--settle);
+  }
+
+  .order {
+    transition:
+      transform var(--press),
+      translate var(--settle),
+      opacity var(--settle);
+  }
+
+  @starting-style {
+    .order {
+      translate: -1.5rem 0;
+      opacity: 0;
+    }
   }
 }

@@ -1,17 +1,8 @@
 @import '@fontsource/zilla-slab/latin-400.css';
 @import '@fontsource/zilla-slab/latin-700.css';
-@import '@fontsource/londrina-solid/latin-900.css';
+@import '@fontsource/neonderthaw/latin-400.css';
 
-/* Reservas con las métricas de cada fuente: al llegar la buena, el texto no se mueve. */
-@font-face {
-  font-family: 'Londrina fallback';
-  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold');
-  size-adjust: 79%;
-  ascent-override: 119%;
-  descent-override: 30%;
-  line-gap-override: 0%;
-}
-
+/* Reserva con las métricas de Zilla Slab: al llegar la buena, el texto no se mueve. */
 @font-face {
   font-family: 'Zilla fallback';
   src: local('Georgia'), local('Arial'), local('Roboto');

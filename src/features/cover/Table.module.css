@@ -1,0 +1,155 @@
+.dim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(10 7 6 / 0.8) 40%, rgb(10 7 6 / 0.3));
+  opacity: calc((var(--down) - 0.35) * 2.4);
+  pointer-events: none;
+}
+
+.table {
+  position: absolute;
+  bottom: 2cqh;
+  left: 50%;
+  width: max(106cqw, 50cqh);
+  filter: brightness(calc(1.06 + var(--evening) * 0.1));
+  transform: translate3d(
+      calc(-50% + var(--look-x) * 2.1px),
+      calc(var(--look-y) * 1.6px - var(--down) * 11cqh),
+      0
+    )
+    scale(calc(1 + var(--down) * 0.16));
+  transform-origin: 50% 60%;
+  pointer-events: none;
+}
+
+.table img {
+  width: 100%;
+  height: auto;
+}
+
+/* De noche la mesa no trae luz propia: la tiñen los faroles, desde arriba a la derecha. */
+.lamplight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(82% 86% at 66% 22%, #ffeccb 12%, #ffc581 38%, #b06a3a 66%, #3d1d11);
+  mask: url('./images/mesa-alta.avif') 0 0 / 100% 100%;
+  mix-blend-mode: multiply;
+  opacity: calc(var(--evening) * 0.92);
+}
+
+/* La madera sigue por debajo de la foto, ya sin luz. */
+.table::after {
+  position: absolute;
+  inset: 80% -10% auto;
+  height: 80cqh;
+  background: linear-gradient(transparent, #100806 7cqh);
+  content: '';
+}
+
+.steam {
+  position: absolute;
+  bottom: 52%;
+  left: 20%;
+  width: 60%;
+  height: 62%;
+  mix-blend-mode: screen;
+}
+
+.seat {
+  position: absolute;
+  inset: 13cqh var(--gutter) auto;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 34rem;
+  opacity: calc((var(--down) - 0.5) * 3);
+  transform: translate3d(0, calc((1 - var(--down)) * 8cqh), 0);
+  filter: drop-shadow(0 1px 0.75rem rgb(0 0 0 / 0.8));
+  pointer-events: none;
+}
+
+.seat h2 {
+  font-size: clamp(2.5rem, 11.5cqw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.seat p {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+/* Pantallas bajas: el cuenco es más pequeño y el letrero queda libre por encima. */
+@media (min-aspect-ratio: 48/100) {
+  .table {
+    top: 53cqh;
+    bottom: auto;
+    transform: translate3d(
+        calc(-50% + var(--look-x) * 2.1px),
+        calc(var(--look-y) * 1.6px - var(--down) * 3cqh),
+        0
+      )
+      scale(calc(1 + var(--down) * 0.1));
+  }
+
+  .lamplight {
+    background: radial-gradient(76% 74% at 64% 18%, #ffeccb 12%, #ffc581 38%, #b06a3a 66%, #3d1d11);
+    mask-image: url('./images/mesa-baja.avif');
+  }
+
+  .steam {
+    bottom: 74%;
+    left: 26%;
+    width: 50%;
+    height: 50%;
+  }
+}
+
+@media (min-width: 52rem), (min-aspect-ratio: 5/4) {
+  .table {
+    top: auto;
+    bottom: -19.5cqw;
+    left: 0;
+    width: 116cqw;
+    transform: translate3d(
+        calc(-1cqw + var(--look-x) * 1.7px),
+        calc(var(--look-y) * 1.4px - var(--down) * 9cqh),
+        0
+      )
+      scale(calc(1 + var(--down) * 0.1));
+    transform-origin: 66% 60%;
+  }
+
+  .lamplight {
+    background: radial-gradient(46% 88% at 68% 20%, #ffeccb 14%, #ffc581 42%, #b06a3a 72%, #4a2415);
+    mask-image: url('./images/mesa-ancha.avif');
+  }
+
+  .steam {
+    bottom: 52%;
+    left: 50%;
+    width: 30%;
+    height: 62%;
+  }
+
+  .seat {
+    inset: 24cqh auto auto var(--gutter);
+  }
+}
+
+/* Móvil tumbado: el texto cabe entre el logo y el dial. */
+@media (min-aspect-ratio: 5/4) and (max-height: 30rem) {
+  .seat {
+    top: 25cqh;
+    gap: 0.25rem;
+    max-width: 26rem;
+  }
+
+  .seat h2 {
+    font-size: 11.5cqh;
+  }
+
+  .seat p {
+    font-size: var(--text-md);
+    line-height: 1.25;
+  }
+}

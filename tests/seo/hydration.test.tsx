@@ -16,7 +16,7 @@ test('hidrata el HTML prerenderizado sin diferencias', async () => {
   const onRecoverableError = vi.fn();
   const root = await act(() => hydrateRoot(container, app, { onRecoverableError }));
   expect(onRecoverableError).not.toHaveBeenCalled();
-  expect(container).toHaveTextContent(/Abierto ahora|Cerrado\. Abrimos/);
+  expect(container).toHaveTextContent(/Abierto hasta|abrimos a las/);
   act(() => {
     root.unmount();
   });

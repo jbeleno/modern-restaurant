@@ -1,0 +1,144 @@
+.scene {
+  position: relative;
+  height: 92svh;
+  overflow: hidden;
+  background: var(--night);
+  container-type: size;
+  mask: linear-gradient(transparent, #000 16%, #000 80%, transparent);
+}
+
+.patio {
+  position: absolute;
+  inset: 0;
+}
+
+.sign {
+  position: absolute;
+  top: 45cqh;
+  left: 50cqw;
+  display: flex;
+  gap: 0.2em;
+  font-size: min(17cqw, 10cqh);
+  line-height: 1;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.sign::before {
+  position: absolute;
+  inset: -0.35em -0.6em;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(14 6 3 / 0.8), transparent);
+  content: '';
+}
+
+.table {
+  position: absolute;
+  top: 52cqh;
+  left: 50%;
+  width: max(112cqw, 70cqh);
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  filter: brightness(calc(1.1 - var(--evening) * 0.48)) saturate(0.9);
+}
+
+/* En estrecho la dice la ventana del formulario, junto a las horas. */
+.hour {
+  display: none;
+}
+
+.sign.booked {
+  --evening: 1;
+
+  top: 41.5cqh;
+}
+
+.bowl {
+  position: absolute;
+  bottom: 26cqh;
+  left: 50cqw;
+  width: min(60cqw, 28cqh);
+  translate: -50% 0;
+}
+
+@media (min-width: 52rem), (min-aspect-ratio: 5/4) {
+  .scene {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    mask: linear-gradient(transparent, #000 14%, #000 88%, transparent);
+  }
+
+  /* La cara se corre a la izquierda para dejarle sitio al papel. */
+  .patio {
+    transform: scale(1.22);
+    transform-origin: 100% 40%;
+  }
+
+  .sign {
+    top: calc(74cqh - 0.95em);
+    left: 32cqw;
+    font-size: min(9cqw, 19cqh);
+  }
+
+  .table {
+    top: 74cqh;
+    width: 110cqw;
+  }
+
+  .sign.booked {
+    top: calc(74cqh - 0.95em);
+    left: 19cqw;
+    font-size: min(7.5cqw, 19cqh);
+  }
+
+  .bowl {
+    bottom: 7cqh;
+    left: 45cqw;
+    width: min(22cqw, 36cqh);
+  }
+
+  .hour {
+    position: absolute;
+    inset: 84cqh auto auto 32cqw;
+    display: block;
+    text-shadow: 0 1px 0.5rem rgb(0 0 0 / 0.9);
+    font-size: var(--text-lg);
+    translate: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .booked {
+    animation: strike 700ms linear;
+  }
+
+  .bowl {
+    animation: serve 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes serve {
+    from {
+      translate: 60% 12%;
+      opacity: 0;
+    }
+  }
+
+  /* El tubo tarda en agarrar: dos parpadeos, por debajo de tres por segundo. */
+  @keyframes strike {
+    from,
+    45% {
+      opacity: 0.25;
+    }
+
+    55%,
+    75% {
+      opacity: 0.85;
+    }
+
+    80% {
+      opacity: 0.6;
+    }
+  }
+}

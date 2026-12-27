@@ -1,4 +1,5 @@
 import { z } from 'zod/mini';
+import { clamp } from './math';
 import { allDishes } from './menu';
 import type { Dish, Menu } from './menu';
 import type { Cop } from './money';
@@ -27,8 +28,6 @@ export interface Bill {
   /** Redondeado hacia arriba al peso, para que entre todos alcance. */
   perPerson: Cop;
 }
-
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 export function withQuantity(order: Order, dishId: string, quantity: number): Order {
   const { [dishId]: _previous, ...rest } = order.quantities;

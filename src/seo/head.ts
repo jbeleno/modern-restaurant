@@ -14,7 +14,12 @@ interface HeadOptions {
   jsonLd: unknown;
 }
 
-export const OG_IMAGE = { path: '/og.jpg', width: 1200, height: 630 };
+export const OG_IMAGE = {
+  path: '/og.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'El patio de Burdo de noche: la escultura con el dedo en los labios y el letrero «Falta usted»',
+};
 
 export function headTags({ restaurant, fonts, jsonLd }: HeadOptions): string {
   const title = `${restaurant.name}: ${restaurant.tagline.toLowerCase()}`;
@@ -38,7 +43,7 @@ export function headTags({ restaurant, fonts, jsonLd }: HeadOptions): string {
     meta('property', 'og:image', restaurant.url + OG_IMAGE.path),
     meta('property', 'og:image:width', String(OG_IMAGE.width)),
     meta('property', 'og:image:height', String(OG_IMAGE.height)),
-    meta('property', 'og:image:alt', 'La escultura de piedra de Burdo, con el dedo en los labios'),
+    meta('property', 'og:image:alt', OG_IMAGE.alt),
     meta('name', 'twitter:card', 'summary_large_image'),
     jsonLdScript(jsonLd),
   ].join('\n    ');

@@ -9,15 +9,24 @@
 }
 
 html {
-  scroll-padding-block: calc(var(--header) + 1rem) var(--bar);
+  --header-now: 0rem;
+
+  background: var(--night);
+
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
 }
 
+/* Con una hoja abierta la página de detrás no se mueve. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
-  background: var(--ink);
-  color: var(--ivory);
+  background: var(--night);
+  color: var(--cream);
   font: 400 var(--text-md) / 1.5 var(--font-text);
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -58,9 +67,9 @@ h1,
 h2,
 h3 {
   overflow-wrap: anywhere;
-  font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.95;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -74,9 +83,25 @@ fieldset {
   border: 0;
 }
 
+::selection {
+  background: var(--brass);
+  color: var(--night);
+}
+
 :focus-visible {
   outline: 3px solid currentcolor;
   outline-offset: 3px;
+}
+
+/* Lo que tapa por arriba la cabecera cuando está a la vista. */
+html[data-header='up'] {
+  --header-now: var(--header);
+}
+
+@media (min-width: 52rem) {
+  html[data-header] {
+    --header-now: var(--header);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

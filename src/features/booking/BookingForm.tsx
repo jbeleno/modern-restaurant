@@ -1,81 +1,42 @@
-import { useRef, useState } from 'react';
-import { restaurant } from '../../content/restaurant';
-import { bookableDates, reservationSchema, slotsOn } from '../../domain/booking';
+import { useId, useRef, useState } from 'react';
+import { reservationSchema } from '../../domain/booking';
 import type { Reservation } from '../../domain/booking';
-import { addDays, formatDate, formatTime } from '../../domain/clock';
-import type { Clock, LocalDate, LocalTime } from '../../domain/clock';
-import { withPeople } from '../../domain/order';
-import { useStore } from '../../lib/persistentStore';
+import { formatTime } from '../../domain/clock';
+import type { Clock } from '../../domain/clock';
 import { Button } from '../../ui/Button';
 import { ChipGroup } from '../../ui/ChipGroup';
-import { orderStore } from '../site/stores';
 import styles from './BookingForm.module.css';
-
-const { hours, booking } = restaurant;
-
-const PARTY_ROWS = [
-  {
-    options: Array.from({ length: booking.maxParty }, (_, i) => ({
-      value: i + 1,
-      label: String(i + 1),
-    })),
-  },
-];
-
-const MEALS = [
-  { title: 'Almuerzo', from: '00:00', to: '15:00' },
-  { title: 'Tarde', from: '15:00', to: '18:00' },
-  { title: 'Cena', from: '18:00', to: '24:00' },
-];
-
-const slotRows = (slots: readonly LocalTime[]) =>
-  MEALS.map(({ title, from, to }) => ({
-    title,
-    options: slots
-      .filter(slot => slot >= from && slot < to)
-      .map(slot => ({
-        value: slot,
-        label: formatTime(slot).replace(/\u00a0.*/, ''),
-        spoken: formatTime(slot),
-      })),
-  })).filter(row => row.options.length > 0);
-
-function dateOption(date: LocalDate, today: LocalDate) {
-  const label =
-    date === today
-      ? 'Hoy'
-      : date === addDays(today, 1)
-        ? 'Mañana'
-        : formatDate(date, { weekday: 'long' }).replace(/^./, letter => letter.toUpperCase());
-  return { value: date, label, detail: formatDate(date, { day: 'numeric', month: 'short' }) };
-}
+import { PatioWindow } from './PatioWindow';
+import { setName, setParty, setVisit, useBookingDraft } from './draft';
+import { PARTY_ROWS, capitalized, dateOption, missingText, slotRows, whichDay } from './options';
 
 interface BookingFormProps {
   clock: Clock;
   /** La reserva que se está cambiando, o `null` si es nueva. */
   reservation: Reservation | null;
   onSave: (reservation: Reservation) => void;
+  /** Deja la reserva que se estaba cambiando como estaba. */
+  onKeep: () => void;
 }
 
-export function BookingForm({ clock, reservation, onSave }: BookingFormProps) {
-  const order = useStore(orderStore);
-  const party = Math.min(order.people, booking.maxParty);
-  const dates = bookableDates(hours, booking, clock);
-  const [chosenDate, setDate] = useState(reservation?.date);
-  const [chosenTime, setTime] = useState(reservation?.time);
-  const [name, setName] = useState(reservation?.name ?? '');
+export function BookingForm({ clock, reservation, onSave, onKeep }: BookingFormProps) {
+  const { party, dates, date, slots, time, lostTime, name } = useBookingDraft(clock);
   const [wasSubmitted, setWasSubmitted] = useState(false);
   const form = useRef<HTMLFormElement>(null);
+  const id = useId();
 
-  // La página puede llevar horas abierta: lo elegido deja de valer si ya no se ofrece.
-  const date = chosenDate && dates.includes(chosenDate) ? chosenDate : dates[0];
-  const slots = date ? slotsOn(date, hours, booking, clock) : [];
-  const time = chosenTime && slots.includes(chosenTime) ? chosenTime : null;
+  if (!date) {
+    return <p>Por ahora no hay días con mesa libre. Vuelva mañana, que la cara no se mueve.</p>;
+  }
 
   const isNameValid = reservationSchema.shape.name.safeParse(name).success;
-  const timeError = wasSubmitted && time === null ? 'Elige una hora.' : undefined;
+  const day = whichDay(date, clock.date);
+  const missingTime = lostTime
+    ? `${capitalized(day)} no hay mesa a las ${formatTime(lostTime)} Elija otra hora.`
+    : 'Elija una hora.';
+  const timeError = time === null && (wasSubmitted || lostTime) ? missingTime : undefined;
   const nameError =
-    wasSubmitted && !isNameValid ? 'Escribe un nombre de al menos 2 letras.' : undefined;
+    wasSubmitted && !isNameValid ? 'Escriba un nombre de al menos 2 letras.' : undefined;
 
   const submit = () => {
     setWasSubmitted(true);
@@ -108,33 +69,38 @@ export function BookingForm({ clock, reservation, onSave }: BookingFormProps) {
       }}
     >
       <ChipGroup
-        legend="¿Cuántos son?"
-        rows={PARTY_ROWS}
-        value={party}
-        onChange={people => {
-          orderStore.set(withPeople(order, people));
-        }}
-        layout="strip"
-      />
-      <ChipGroup
         legend="¿Qué día?"
         rows={[{ options: dates.map(option => dateOption(option, clock.date)) }]}
-        value={date ?? null}
-        onChange={setDate}
+        value={date}
+        onChange={next => {
+          setVisit(next, time ?? lostTime);
+        }}
         layout="strip"
+        stripName="Días"
       />
       <ChipGroup
         legend="¿A qué hora?"
         rows={slotRows(slots)}
         value={time}
-        onChange={setTime}
+        onChange={next => {
+          setVisit(date, next);
+        }}
         layout="grid"
         error={timeError}
+      >
+        <PatioWindow isBooked={false} />
+      </ChipGroup>
+      <ChipGroup
+        legend="¿Cuántos son?"
+        rows={PARTY_ROWS}
+        value={party}
+        onChange={setParty}
+        layout="fives"
       />
       <div className={styles.field}>
-        <label htmlFor="booking-name">¿A nombre de quién?</label>
+        <label htmlFor={`${id}-name`}>¿A nombre de quién?</label>
         <input
-          id="booking-name"
+          id={`${id}-name`}
           type="text"
           autoComplete="name"
           autoCapitalize="words"
@@ -142,20 +108,35 @@ export function BookingForm({ clock, reservation, onSave }: BookingFormProps) {
           maxLength={60}
           value={name}
           aria-invalid={nameError ? true : undefined}
-          aria-describedby={nameError ? 'booking-name-error' : undefined}
+          aria-describedby={nameError ? `${id}-name-error` : undefined}
           onChange={event => {
             setName(event.target.value);
           }}
         />
         {nameError && (
-          <p id="booking-name-error" className={styles.error} role="alert">
+          <p id={`${id}-name-error`} className={styles.error} role="alert">
             {nameError}
           </p>
         )}
       </div>
-      <Button type="submit" className={styles.submit}>
-        {reservation ? 'Guardar cambios' : 'Guardar mesa'}
-      </Button>
+      <div className={styles.finish}>
+        <p className={styles.summary}>
+          Mesa para {party}, {day}
+          {time && ` a las ${formatTime(time)}`}
+          <small>
+            {missingText(time !== null, isNameValid) ||
+              'Demostración: el restaurante no la recibe.'}
+          </small>
+        </p>
+        <div className={styles.actions}>
+          <Button type="submit">{reservation ? 'Guardar cambios' : 'Guardar mesa'}</Button>
+          {reservation && (
+            <Button look="line" onClick={onKeep}>
+              Dejarla igual
+            </Button>
+          )}
+        </div>
+      </div>
     </form>
   );
 }

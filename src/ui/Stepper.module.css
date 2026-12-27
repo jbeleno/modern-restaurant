@@ -2,13 +2,14 @@
   display: inline-grid;
   grid-template-columns: var(--tap) 2rem var(--tap);
   align-items: center;
-  border: 2px solid currentcolor;
+  border: 1.5px solid currentcolor;
+  border-radius: 2rem;
 }
 
 .step {
   display: grid;
   place-items: center;
-  height: calc(var(--tap) - 4px);
+  height: calc(var(--tap) - 3px);
   padding: 0;
   border: 0;
   background: none;

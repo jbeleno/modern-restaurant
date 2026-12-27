@@ -13,12 +13,13 @@ const jsonLd = JSON.parse(
 
 test('el HTML trae la página antes de ejecutar JavaScript', () => {
   expect(home).toContain('Sancocho de Gallina');
-  expect(home).toMatch(/<h1[^>]*>Cocina irreverente/);
+  expect(home).toMatch(/<h1[^>]*><span>Falta<\/span> <span>usted<\/span>/);
+  expect(home).toContain('Cocina irreverente');
   expect(home).not.toMatch(/<!--(head|app)-->/);
 });
 
 test('no hornea nada que dependa de la hora del build', () => {
-  expect(home).not.toMatch(/Abierto ahora|Cerrado\. Abrimos/);
+  expect(home).not.toMatch(/Abierto hasta|abrimos a las/);
 });
 
 test('los datos estructurados describen el restaurante sin los datos de ejemplo', () => {

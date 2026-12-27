@@ -1,0 +1,16 @@
+.desk {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.demo {
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}

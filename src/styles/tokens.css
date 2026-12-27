@@ -1,26 +1,29 @@
 :root {
-  /* Dorado y grafito salen del logo; el verde, del cuero de las sillas; el marfil, de los individuales. */
-  --gold: #dbb17c;
-  --ink: #231f22;
-  --leather: #0d4a42;
-  --ivory: #f7ead6;
-  --error-on-gold: #8c1c13;
+  /* La noche del patio, el latón del letrero y el papel de lo que se escribe: la cuenta y la reserva. */
+  --night: #100d0c;
+  --cream: #f9ecd7;
+  --brass: #dbb17c;
+  --bright-brass: #f2cd92;
+  --paper: #f6e8d0;
+  --ink: #241a15;
+  --error: #8c1c13;
 
-  --font-display: 'Londrina Solid', 'Londrina fallback', Impact, sans-serif;
   --font-text: 'Zilla Slab', 'Zilla fallback', Georgia, serif;
+  --font-neon: Neonderthaw, cursive;
 
   --text-sm: 1rem;
-  --text-md: 1.1875rem;
-  --text-lg: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
-  --display-sm: clamp(1.625rem, 1.5rem + 0.6vw, 2rem);
-  --display-md: clamp(min(2.5rem, 13vw), 2rem + 2.2vw, 4rem);
-  --display-lg: clamp(min(4rem, 20vw), 2.5rem + 7vw, 9rem);
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --display-sm: 1.75rem;
+  --display-md: clamp(min(2.25rem, 12vw), 1.75rem + 2vw, 3.5rem);
+  --display-lg: clamp(min(2.5rem, 13vw), 11.5vw, 5.5rem);
 
   --gutter: clamp(min(1.25rem, 6vw), 4vw, 4rem);
-  --section: clamp(5rem, 3rem + 8vw, 10rem);
   --header: 4rem;
+  --cover: 190svh;
   --bar: 5rem;
   --tap: 3rem;
+  --radius: 0.375rem;
 
   --press: 120ms ease-out;
   --settle: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);

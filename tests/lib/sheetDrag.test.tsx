@@ -20,7 +20,7 @@ beforeEach(() => {
   };
   vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(HEIGHT);
   render(
-    <Sheet isOpen onClose={vi.fn()} title="Mi mesa">
+    <Sheet isOpen onClose={vi.fn()} title="La cuenta">
       Contenido
     </Sheet>
   );
@@ -32,7 +32,7 @@ afterEach(() => {
 
 /** Baja el dedo de punto en punto; cada uno es `[posición, milisegundo]`. */
 function drag(points: readonly (readonly [number, number])[], releasedAt: number, type = 'touch') {
-  const target = screen.getByRole('heading', { name: 'Mi mesa' });
+  const target = screen.getByRole('heading', { name: 'La cuenta' });
   const send = (name: string, clientY: number, time: number) => {
     const event = new MouseEvent(name, { bubbles: true, clientY });
     Object.defineProperties(event, {

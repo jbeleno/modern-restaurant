@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { useSheetDrag } from './useSheetDrag';
 import styles from './Sheet.module.css';
@@ -13,11 +13,16 @@ interface SheetProps {
 /** Hoja inferior en el móvil (se baja con el dedo) y panel lateral en escritorio. */
 export function Sheet({ isOpen, onClose, title, children }: SheetProps) {
   const { sheet, handlers } = useSheetDrag<HTMLDialogElement>(onClose);
+  const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const element = sheet.current;
     if (!element) return;
-    if (isOpen && !element.open) element.showModal();
+    if (isOpen && !element.open) {
+      element.showModal();
+      // Lo de arriba puede haber cambiado desde la última vez.
+      if (panel.current) panel.current.scrollTop = 0;
+    }
     if (!isOpen && element.open) element.close();
   }, [isOpen, sheet]);
 
@@ -33,7 +38,7 @@ export function Sheet({ isOpen, onClose, title, children }: SheetProps) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className={styles.panel}>
+      <div ref={panel} className={styles.panel}>
         <header className={styles.header} {...handlers}>
           <h2 className={styles.title}>{title}</h2>
           <button type="button" className={styles.close} aria-label="Cerrar" onClick={onClose}>

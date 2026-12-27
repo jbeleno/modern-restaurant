@@ -1,0 +1,62 @@
+.title {
+  font-size: 11.5cqw;
+  line-height: 0.95;
+}
+
+.first .title {
+  padding-top: 1.5rem;
+  color: var(--bright-brass);
+  font-size: var(--display-sm);
+}
+
+.note {
+  margin-top: 0.25rem;
+  color: rgb(249 236 215 / 0.86);
+  font-size: var(--text-sm);
+}
+
+.dishes {
+  padding-inline: var(--gutter);
+}
+
+.first {
+  scroll-margin-top: var(--nav);
+}
+
+@media (min-width: 40rem) and (min-aspect-ratio: 1/1) {
+  .chapter {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .first {
+    grid-row: 1;
+    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr);
+    scroll-margin-top: 0;
+    padding-top: calc(var(--header) + var(--nav));
+  }
+
+  .dishes {
+    /* Entre todas llenan la pantalla: la lista acaba con su plato. */
+    --row: clamp(
+      6rem,
+      (100svh - var(--header) - var(--nav) - 3.5rem - var(--head, 0rem)) / var(--dishes),
+      10rem
+    );
+
+    max-width: 46rem;
+    padding: calc(var(--header) + var(--nav) + 1.5rem) var(--gutter) 2rem clamp(1.5rem, 4vw, 5rem);
+  }
+
+  .first .dishes {
+    --head: 4rem;
+
+    padding-top: 0;
+  }
+
+  .title {
+    font-size: 9.6cqw;
+  }
+}

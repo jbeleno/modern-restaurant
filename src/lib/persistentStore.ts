@@ -1,23 +1,11 @@
-import { useSyncExternalStore } from 'react';
+import type { Store } from './store';
 
 interface Schema<T> {
   safeParse: (value: unknown) => { success: true; data: T } | { success: false };
 }
 
-export interface PersistentStore<T> {
-  get: () => T;
-  /** Devuelve `false` si el navegador no dejó guardar: el valor vale solo hasta cerrar la página. */
-  set: (next: T) => boolean;
-  subscribe: (listener: () => void) => () => void;
-  initial: T;
-}
-
 /** Estado compartido entre componentes y pestañas, guardado en localStorage y validado al leerlo. */
-export function createPersistentStore<T>(
-  key: string,
-  schema: Schema<T>,
-  initial: T
-): PersistentStore<T> {
+export function createPersistentStore<T>(key: string, schema: Schema<T>, initial: T): Store<T> {
   const listeners = new Set<() => void>();
   let current: T | undefined;
 
@@ -67,6 +55,3 @@ export function createPersistentStore<T>(
     },
   };
 }
-
-export const useStore = <T>(store: PersistentStore<T>): T =>
-  useSyncExternalStore(store.subscribe, store.get, () => store.initial);

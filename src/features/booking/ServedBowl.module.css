@@ -1,0 +1,20 @@
+.bowl {
+  filter: brightness(1.06);
+}
+
+.bowl img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+/* De noche lo tiñen los faroles, como en la portada. */
+.bowl::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(82% 92% at 66% 8%, #ffeccb, #ffd29a 28%, #cc8c52 68%, #784a2a);
+  mask: url('./images/cuenco-servido.avif') 0 0 / 100% 100%;
+  mix-blend-mode: multiply;
+  opacity: var(--evening);
+  content: '';
+}

@@ -15,9 +15,9 @@ test('enseña la carta entera con su precio', async () => {
 });
 
 test.each([
-  ['2026-12-26T18:00:00Z', /^Abierto ahora, hasta las 10:00/],
-  ['2026-12-26T13:00:00Z', /^Cerrado\. Abrimos hoy a las 11:00/],
-  ['2026-12-27T04:00:00Z', /^Cerrado\. Abrimos mañana a las 12:00/],
+  ['2026-12-26T18:00:00Z', /^Abierto hasta las 10:00/],
+  ['2026-12-26T13:00:00Z', /^Hoy abrimos a las 11:00/],
+  ['2026-12-27T04:00:00Z', /^Mañana abrimos a las 12:00/],
 ])('a las %s dice si está abierto a la hora de Neiva', async (now, message) => {
   await renderApp(now);
   expect(within(screen.getByRole('main')).getByText(message)).toBeInTheDocument();

@@ -31,7 +31,7 @@ export const restaurant: Restaurant = {
   name: 'Burdo Neiva',
   tagline: 'Cocina irreverente',
   description:
-    'Cocina irreverente en Neiva, Huila: sabores de la región con ingredientes frescos y recetas tradicionales. Mira la carta y guarda tu mesa.',
+    'Cocina irreverente en Neiva, Huila: sabores de la región con ingredientes frescos y recetas tradicionales. Mire la carta y guarde su mesa.',
   url: 'https://modern-restaurant-xi.vercel.app',
   timeZone: 'America/Bogota',
   cuisine: 'Colombiana',

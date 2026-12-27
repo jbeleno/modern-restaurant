@@ -1,0 +1,44 @@
+.placeholder {
+  position: relative;
+  display: grid;
+}
+
+.placeholder > * {
+  grid-area: 1 / 1;
+}
+
+.rows {
+  display: grid;
+  gap: 1.375rem;
+}
+
+.rows span {
+  height: 5.5rem;
+  border-radius: var(--radius);
+  background: rgb(36 26 21 / 0.08);
+}
+
+/* Si el formulario no llega, a los seis segundos se dice por qué. */
+.reason {
+  z-index: 1;
+  align-self: start;
+  padding: 1rem;
+  opacity: 0;
+  animation: explain 0s 6s forwards;
+}
+
+@keyframes explain {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (scripting: none) {
+  .reason {
+    opacity: 1;
+  }
+
+  .rows {
+    display: none;
+  }
+}

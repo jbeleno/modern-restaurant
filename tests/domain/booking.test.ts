@@ -1,4 +1,10 @@
-import { bookableDates, endOf, reservationSchema, slotsOn } from '../../src/domain/booking';
+import {
+  bookableDates,
+  endOf,
+  nearestSlot,
+  reservationSchema,
+  slotsOn,
+} from '../../src/domain/booking';
 import { toMinutes } from '../../src/domain/clock';
 import type { WeeklyHours } from '../../src/domain/opening';
 import { restaurant } from '../../src/content/restaurant';
@@ -63,4 +69,21 @@ it('endOf suma la estancia en la zona del restaurante', () => {
   expect(
     endOf({ date: '2026-12-31', time: '20:00' }, booking, restaurant.timeZone).toISOString()
   ).toBe('2027-01-01T02:30:00.000Z');
+});
+
+describe('nearestSlot', () => {
+  const slots = ['19:00', '19:30', '20:00'];
+
+  it.each([
+    ['19:40', '19:30'],
+    ['19:50', '20:00'],
+    ['20:20', '20:00'],
+  ])('a las %s propone las %s', (time, slot) => {
+    expect(nearestSlot(slots, toMinutes(time), booking)).toBe(slot);
+  });
+
+  it('no propone nada si la más cercana queda lejos o no hay ninguna', () => {
+    expect(nearestSlot(slots, toMinutes('12:00'), booking)).toBeNull();
+    expect(nearestSlot([], toMinutes('19:30'), booking)).toBeNull();
+  });
 });

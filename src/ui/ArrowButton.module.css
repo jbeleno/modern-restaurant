@@ -1,0 +1,21 @@
+.arrow {
+  display: grid;
+  place-items: center;
+  width: var(--arrow, 3.5rem);
+  height: var(--arrow, 3.5rem);
+  padding: 0;
+  border: 1.5px solid currentcolor;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  transition: transform var(--press);
+}
+
+.arrow[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.arrow:active {
+  transform: scale(0.92);
+}

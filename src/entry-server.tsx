@@ -1,15 +1,15 @@
-import londrina from '@fontsource/londrina-solid/files/londrina-solid-latin-900-normal.woff2?url';
-import zilla from '@fontsource/zilla-slab/files/zilla-slab-latin-400-normal.woff2?url';
+import neon from '@fontsource/neonderthaw/files/neonderthaw-latin-400-normal.woff2?url';
 import { StrictMode } from 'react';
 import { prerenderToNodeStream } from 'react-dom/static';
 import { App } from './App';
 import { menu } from './content/menu';
 import { restaurant } from './content/restaurant';
 import { assertContent } from './content/schema';
-import { NotFound } from './features/cover/NotFound';
+import { NotFound } from './features/missing/NotFound';
 import { robotsTxt, sitemapXml } from './seo/crawlers';
 import { OG_IMAGE, headTags } from './seo/head';
 import { restaurantJsonLd } from './seo/restaurantJsonLd';
+import './styles/global.css';
 import type { ReactNode } from 'react';
 
 async function toHtml(node: ReactNode): Promise<string> {
@@ -28,7 +28,7 @@ export async function renderSite(template: string): Promise<Record<string, strin
 
   const head = headTags({
     restaurant,
-    fonts: [londrina, zilla],
+    fonts: [neon],
     jsonLd: restaurantJsonLd(restaurant, menu, [restaurant.url + OG_IMAGE.path]),
   });
 

@@ -1,0 +1,30 @@
+.strip {
+  position: relative;
+  margin-inline: calc(var(--bleed, 0px) * -1);
+  padding: 4px var(--bleed, 4px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.arrows {
+  --arrow: 2.25rem;
+
+  display: none;
+  gap: 0.5rem;
+  justify-content: end;
+  /* Al lado del enunciado, que va justo encima. */
+  margin: -2.5rem 0 0.25rem;
+}
+
+/* Con ratón no se puede deslizar. */
+@media (hover: hover) and (pointer: fine) {
+  .arrows {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip {
+    scroll-behavior: smooth;
+  }
+}
